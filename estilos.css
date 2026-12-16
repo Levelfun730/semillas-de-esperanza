@@ -1,0 +1,588 @@
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5e9;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.main {
+    padding: 20px;
+}
+
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+header {
+    background-color: #245c35;
+    color: white;
+    padding: 20px 30px;
+    position: relative;
+    text-align: center;
+}
+
+/* LOGOS */
+
+.marco-izquierdo {
+    position: absolute;
+    top: 37px;
+    left: 50px;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border: 3px solid #d6bd64;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.marco-derecho {
+    position: absolute;
+    top: 37px;
+    right: 50px;
+    width: 120x;
+    height: 120px;
+    object-fit: contain;
+    border: 3px solid #d6bd64;
+    border-radius: 10px;
+    background-color: white;
+}
+
+/* TÍTULO */
+
+.title {
+    width: fit-content;
+    margin: 0 auto 25px;
+    font-family: Arial, sans-serif;
+    background-color: #143b24;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    text-align: center;
+    font-size: 30px;
+}
+
+
+/* =================================
+   MENÚ DE NAVEGACIÓN
+================================= */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+    padding: 11px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    background-color: #376b40;
+    padding: 12px 22px;
+    border-radius: 8px;
+    box-shadow: 0 5px 0 #142f1a;
+    transition: 0.3s;
+    font-family: Arial, sans-serif;
+}
+
+nav a:hover {
+    color: #d6bd64;
+    background-color: #5b8c60;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.3);
+}
+
+
+/* =================================
+   PÁGINA DE INICIO
+================================= */
+
+.bienvenida {
+    width: min(1000px, 92%);
+    margin: 28px auto;
+    padding: 18px;
+    background: #dcebd3;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(20,55,85,0.09);
+}
+
+.bienvenida img {
+    height: 490px;
+    width: 93%;
+    display: block;
+    margin: 0 auto;
+    padding: 15px;
+    border-radius: 27px;
+    object-fit: cover;
+}
+
+.bienvenida h2.h2 {
+    text-align: center;
+    padding: 20px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.bienvenida p.p {
+    text-align: center;
+    padding: 0;
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   PÁGINA NOSOTROS
+================================= */
+
+.nosotros {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.titulo-nosotros {
+    text-align: center;
+    font-size: 32px;
+    color: #245c35;
+    margin-bottom: 35px;
+}
+
+.introduccion-nosotros {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   BLOQUES TIPO INFOGRAFÍA
+================================= */
+
+.infografia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 35px;
+
+    border-radius: 20px;
+    border-left: 7px solid #245c35;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+
+    transition: 0.3s;
+}
+
+.infografia:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(0,0,0,0.18);
+}
+
+/* SEGUNDO BLOQUE INVERTIDO */
+
+.infografia.inverso {
+    flex-direction: row-reverse;
+    border-left: none;
+    border-right: 7px solid #d6bd64;
+}
+
+/* ALTERNANCIA SOLO EN NOSOTROS */
+
+.nosotros .infografia {
+    flex-direction: row-reverse;
+    border-left: none;
+    border-right: 7px solid #d6bd64;
+}
+
+.nosotros .infografia.inverso {
+    flex-direction: row;
+    border-right: none;
+    border-left: 7px solid #245c35;
+}
+
+/* TEXTO */
+
+.informacion {
+    flex: 1;
+}
+
+.numero {
+    display: inline-block;
+    background-color: #245c35;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.informacion h3 {
+    color: #245c35;
+    font-size: 25px;
+    margin: 18px 0;
+}
+
+.informacion p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* IMÁGENES */
+
+.imagen {
+    flex: 1;
+}
+
+.imagen img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+/* =================================
+   MENSAJE FINAL
+================================= */
+
+.mensaje-final {
+    background-color: #dcebd3;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    margin-top: 40px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+.mensaje-final h3 {
+    color: #245c35;
+    font-size: 25px;
+}
+
+.mensaje-final p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #333;
+}
+
+
+/* =================================
+   PÁGINA PROYECTO
+================================= */
+
+.proyecto {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.proyecto > h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #245c35;
+    margin-bottom: 35px;
+}
+
+.infografia .informacion h3 {
+    color: #245c35;
+    font-size: 25px;
+    margin: 18px 0;
+}
+
+
+/* =================================
+   OTRAS SECCIONES
+================================= */
+
+.contacto {
+    padding: 10px;
+}
+
+.opinion {
+    padding: 1px;
+}
+
+.ubicacion {
+    padding: 40px;
+}
+
+/* CENTRAR SECCIONES DE CONTACTOS */
+
+.contacto,
+.ubicacion {
+    text-align: center;
+}
+
+.contacto h2,
+.opinion h2,
+.ubicacion h2 {
+    text-align: center;
+}
+
+
+/* =================================
+   TÍTULOS GENERALES
+================================= */
+
+h2 {
+    color: #245c35;
+}
+
+
+/* =================================
+   FORMULARIOS
+================================= */
+
+.form {
+    background-color: white;
+    padding: 20px;
+    max-width: 500px;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+form {
+    background-color: white;
+    padding: 20px;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+input,
+textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    display: block;
+}
+
+textarea {
+    height: 100px;
+}
+
+
+/* =================================
+   TABLAS
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th,
+td {
+    border: 1px solid #999;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #245c35;
+    color: white;
+}
+
+
+/* =================================
+   BOTONES
+================================= */
+
+button {
+    background-color: #245c35;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+section button {
+    height: 50px;
+    width: 18%;
+    display: block;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 10px;
+}
+
+
+/* =================================
+   MAPAS
+================================= */
+
+iframe {
+    width: 80%;
+    height: 485px;
+    border: none;
+    border-radius: 35px;
+    display: block;
+    margin: 0 auto;
+}
+
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+footer {
+    background-color: #654321;
+    color: #d6bd64;
+    text-align: center;
+    padding: 30px;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.4);
+}
+
+
+/* =================================
+   DISEÑO RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+
+    /* HEADER */
+
+    header {
+        padding: 15px 10px;
+    }
+
+    .marco-derecho,
+    .marco-izquierdo {
+        position: static;
+        width: 60px;
+        height: 60px;
+        display: inline-block;
+        margin: 5px 12px;
+    }
+
+    .title {
+        font-size: 22px;
+        margin: 10px auto 20px;
+        padding: 12px 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav a {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    /* INICIO */
+
+    .bienvenida {
+        width: 95%;
+        padding: 12px;
+    }
+
+    .bienvenida img {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+    }
+
+    .bienvenida p.p br {
+        display: none;
+    }
+
+    /* NOSOTROS Y PROYECTO */
+
+    .nosotros,
+    .proyecto {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    .titulo-nosotros,
+    .proyecto > h2 {
+        font-size: 26px;
+    }
+
+    .infografia,
+    .infografia.inverso {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        border-left: 6px solid #245c35;
+        border-right: none;
+    }
+
+    /* NOSOTROS EN CELULARES */
+
+    .nosotros .infografia,
+    .nosotros .infografia.inverso {
+        flex-direction: column;
+    }
+
+    .informacion {
+        width: 100%;
+    }
+
+    .informacion h3 {
+        font-size: 21px;
+    }
+
+    .informacion p {
+        font-size: 15px;
+    }
+
+    .imagen {
+        width: 100%;
+    }
+
+    .imagen img {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: cover;
+    }
+
+    .mensaje-final {
+        padding: 20px;
+    }
+
+    /* CONTACTOS */
+
+    iframe {
+        width: 95%;
+        height: 350px;
+    }
+
+    footer {
+        padding: 20px;
+        font-size: 14px;
+    }
+
+}
