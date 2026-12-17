@@ -587,7 +587,6 @@ footer {
         position: absolute;
         top: 15px;
         left: 5px;
-        right: auto;
         width: 55px;
         height: 55px;
         margin: 0;
@@ -597,7 +596,6 @@ footer {
         position: absolute;
         top: 15px;
         right: 5px;
-        left: auto;
         width: 55px;
         height: 55px;
         margin: 0;
