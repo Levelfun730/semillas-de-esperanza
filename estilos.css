@@ -399,28 +399,6 @@ h2 {
 }
 
 /* =================================
-   TABLAS
-================================= */
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: white;
-}
-
-th,
-td {
-    border: 1px solid #999;
-    padding: 12px;
-    text-align: center;
-}
-
-th {
-    background-color: #245c35;
-    color: white;
-}
-
-/* =================================
    BOTONES GENERALES
 ================================= */
 
@@ -577,8 +555,6 @@ footer {
 
 @media (max-width: 700px) {
 
-    /* BOTÓN DE TRES RAYITAS */
-
     .menu-movil {
         display: block;
         position: absolute;
@@ -597,13 +573,9 @@ footer {
         line-height: 1;
     }
 
-    /* OCULTAR LAS TRES RAYITAS AL ABRIR EL MENÚ */
-
     .menu-movil[aria-expanded="true"] {
         display: none;
     }
-
-    /* PANEL LATERAL */
 
     .menu-desplegable {
         display: flex;
@@ -639,8 +611,6 @@ footer {
         transform: translateX(0);
     }
 
-    /* ENLACES DEL PANEL */
-
     .menu-desplegable a {
         display: block;
         width: 100%;
@@ -663,8 +633,6 @@ footer {
         transform: none;
         box-shadow: none;
     }
-
-    /* BOTÓN X: CONSERVA SU POSICIÓN ARRIBA A LA DERECHA */
 
     .cerrar-menu {
         display: block;
@@ -690,8 +658,6 @@ footer {
         background-color: #2d6a4f;
     }
 
-    /* FONDO OSCURO */
-
     .fondo-menu.mostrar {
         display: block;
         position: fixed;
@@ -715,8 +681,8 @@ footer {
 
     .marco-izquierdo {
         position: absolute;
-        top: 15px;
-        left: 10px;
+        top: 8px;
+        left: 25px;
         width: 65px;
         height: 65px;
         margin: 0;
@@ -724,8 +690,8 @@ footer {
 
     .marco-derecho {
         position: absolute;
-        top: 15px;
-        right: 10px;
+        top: 8px;
+        right: 25px;
         width: 65px;
         height: 65px;
         margin: 0;
@@ -735,6 +701,12 @@ footer {
         font-size: 22px;
         margin: 10px auto 20px;
         padding: 12px 15px;
+    }
+
+    /* MÁS ESPACIO ENTRE LOS LOGOS Y EL MENÚ */
+
+    .menu-desplegable {
+        margin-top: 25px;
     }
 }
 
