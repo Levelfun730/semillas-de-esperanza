@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio - Semillas de Esperanza</title>
+    <title>Semillas de Esperanza</title>
     <link rel="stylesheet" href="estilos.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
@@ -18,46 +15,29 @@
     <h1 class="title">Semillas de Esperanza</h1>
 
     <button type="button" class="menu-movil"
-        aria-expanded="false"
-        aria-label="Abrir navegación"
-        onclick="
-            const menu = document.querySelector('.menu-desplegable');
-            const fondo = document.querySelector('.fondo-menu');
-            const abierto = menu.classList.toggle('mostrar');
-            fondo.classList.toggle('mostrar', abierto);
-            this.setAttribute('aria-expanded', abierto);
-        ">
+        aria-label="Abrir menú"
+        aria-expanded="false">
         ☰
     </button>
 
-    <div class="fondo-menu"
-        onclick="
-            document.querySelector('.menu-desplegable').classList.remove('mostrar');
-            this.classList.remove('mostrar');
-            document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
-        ">
-    </div>
-
     <nav class="menu-desplegable">
         <button type="button" class="cerrar-menu"
-            aria-label="Cerrar navegación"
-            onclick="
-                document.querySelector('.menu-desplegable').classList.remove('mostrar');
-                document.querySelector('.fondo-menu').classList.remove('mostrar');
-                document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
-            ">
+            aria-label="Cerrar menú">
             ×
         </button>
 
-        <a href="inicio.html">Inicio</a>
+        <a href="index.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
         <a href="proyecto.html">Proyecto</a>
         <a href="contacto.html">Contactos</a>
     </nav>
+
+    <div class="fondo-menu"></div>
 </header>
 
 <main class="main">
     <section class="bienvenida">
+
         <h2 class="h2">¡Bienvenidos a Semillas de Esperanza!</h2>
 
         <p class="p">
@@ -68,13 +48,48 @@
             <br>nuestro entorno escolar.
         </p>
 
-        <img src="Index2.JPG" alt="Proyecto Semillas de Esperanza" loading="lazy">
+        <img src="Index2.JPG"
+             alt="Proyecto Semillas de Esperanza"
+             loading="lazy">
+
     </section>
 </main>
 
 <footer>
     <p>Copyright © 2026 4to B. Todos los derechos reservados.</p>
 </footer>
+
+<script>
+const botonMenu = document.querySelector(".menu-movil");
+const menu = document.querySelector(".menu-desplegable");
+const fondo = document.querySelector(".fondo-menu");
+const botonCerrar = document.querySelector(".cerrar-menu");
+
+function abrirCerrarMenu(estado) {
+    menu.classList.toggle("mostrar", estado);
+    fondo.classList.toggle("mostrar", estado);
+    botonMenu.setAttribute("aria-expanded", estado);
+}
+
+botonMenu.addEventListener("click", function() {
+    const abierto = botonMenu.getAttribute("aria-expanded") === "true";
+    abrirCerrarMenu(!abierto);
+});
+
+botonCerrar.addEventListener("click", function() {
+    abrirCerrarMenu(false);
+});
+
+fondo.addEventListener("click", function() {
+    abrirCerrarMenu(false);
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        abrirCerrarMenu(false);
+    }
+});
+</script>
 
 </body>
 </html>

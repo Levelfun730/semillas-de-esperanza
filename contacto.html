@@ -6,118 +6,155 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contactos - Semillas de Esperanza</title>
     <link rel="stylesheet" href="estilos.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
 <header>
+
     <img class="marco-izquierdo" src="Logo.png" alt="Logo San José">
     <img class="marco-derecho" src="SANJOSE.png" alt="Logo del proyecto">
 
     <h1 class="title">Semillas de Esperanza</h1>
 
     <button type="button" class="menu-movil"
-        aria-expanded="false"
-        aria-label="Abrir navegación"
-        onclick="
-            const menu = document.querySelector('.menu-desplegable');
-            const fondo = document.querySelector('.fondo-menu');
-            const abierto = menu.classList.toggle('mostrar');
-            fondo.classList.toggle('mostrar', abierto);
-            this.setAttribute('aria-expanded', abierto);
-        ">
+        aria-label="Abrir menú"
+        aria-expanded="false">
         ☰
     </button>
 
-    <div class="fondo-menu"
-        onclick="
-            document.querySelector('.menu-desplegable').classList.remove('mostrar');
-            this.classList.remove('mostrar');
-            document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
-        ">
-    </div>
-
     <nav class="menu-desplegable">
+
         <button type="button" class="cerrar-menu"
-            aria-label="Cerrar navegación"
-            onclick="
-                document.querySelector('.menu-desplegable').classList.remove('mostrar');
-                document.querySelector('.fondo-menu').classList.remove('mostrar');
-                document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
-            ">
+            aria-label="Cerrar menú">
             ×
         </button>
 
-        <a href="inicio.html">Inicio</a>
+        <a href="index.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
         <a href="proyecto.html">Proyecto</a>
         <a href="contacto.html">Contactos</a>
+
     </nav>
+
+    <div class="fondo-menu"></div>
+
 </header>
 
 <main>
-    <section>
+<section>
 
-        <div class="contacto">
-            <h2>Contáctanos</h2>
+    <div class="contacto">
 
-            <p>Teléfono: (809) 701-2780</p>
+        <h2>Contáctanos</h2>
 
-            <p>
-                Correo:
-                <a href="mailto:info@feyalegria.org.do">
-                    info@feyalegria.org.do
-                </a>
-            </p>
+        <p>Teléfono: (809) 701-2780</p>
 
-            <p>
-                Instagram:
-                <a href="https://www.instagram.com/" target="_blank">
-                    Visítanos aquí
-                </a>
-            </p>
+        <p>
+            Correo:
+            <a href="mailto:info@feyalegria.org.do">
+                info@feyalegria.org.do
+            </a>
+        </p>
 
-            <p>
-                WhatsApp:
-                <a href="https://wa.me/18090000000" target="_blank">
-                    Escríbenos
-                </a>
-            </p>
-        </div>
+        <p>
+            Instagram:
+            <a href="https://www.instagram.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visítanos aquí
+            </a>
+        </p>
 
-        <div class="opinion">
-            <h2>Queremos saber tu opinión</h2>
+        <p>
+            WhatsApp:
+            <a href="https://wa.me/18090000000"
+               target="_blank"
+               rel="noopener noreferrer">
+                Escríbenos
+            </a>
+        </p>
 
-            <form class="form">
-                <label>Nombre:</label>
-                <input type="text" placeholder="Tu nombre">
+    </div>
 
-                <label>Correo:</label>
-                <input type="email" placeholder="Tu correo">
+    <div class="opinion">
 
-                <label>Mensaje:</label>
-                <textarea placeholder="Escribe tu mensaje"></textarea>
+        <h2>Queremos saber tu opinión</h2>
 
-                <button type="submit">Enviar</button>
-            </form>
-        </div>
+        <form class="form">
 
-        <div class="ubicacion">
-            <h2>Ubicación</h2>
+            <label for="nombre">Nombre:</label>
+            <input type="text"
+                   id="nombre"
+                   name="nombre"
+                   placeholder="Tu nombre">
 
-            <iframe
-                loading="lazy"
-                src="https://maps.google.com/maps?saddr=18.530304,-69.9922051&daddr=18.5348611,-69.9913324&output=embed">
-            </iframe>
-        </div>
+            <label for="correo">Correo:</label>
+            <input type="email"
+                   id="correo"
+                   name="correo"
+                   placeholder="Tu correo">
 
-    </section>
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje"
+                      name="mensaje"
+                      placeholder="Escribe tu mensaje"></textarea>
+
+            <button type="submit">Enviar</button>
+
+        </form>
+
+    </div>
+
+    <div class="ubicacion">
+
+        <h2>Ubicación</h2>
+
+        <iframe
+            loading="lazy"
+            title="Ubicación del proyecto"
+            src="https://maps.google.com/maps?saddr=18.530304,-69.9922051&daddr=18.5348611,-69.9913324&output=embed">
+        </iframe>
+
+    </div>
+
+</section>
 </main>
 
 <footer>
     <p>Copyright © 2026 4to B. Todos los derechos reservados.</p>
 </footer>
+
+<script>
+const botonMenu = document.querySelector(".menu-movil");
+const menu = document.querySelector(".menu-desplegable");
+const fondo = document.querySelector(".fondo-menu");
+const botonCerrar = document.querySelector(".cerrar-menu");
+
+function abrirCerrarMenu(estado) {
+    menu.classList.toggle("mostrar", estado);
+    fondo.classList.toggle("mostrar", estado);
+    botonMenu.setAttribute("aria-expanded", estado);
+}
+
+botonMenu.addEventListener("click", function() {
+    const abierto = botonMenu.getAttribute("aria-expanded") === "true";
+    abrirCerrarMenu(!abierto);
+});
+
+botonCerrar.addEventListener("click", function() {
+    abrirCerrarMenu(false);
+});
+
+fondo.addEventListener("click", function() {
+    abrirCerrarMenu(false);
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        abrirCerrarMenu(false);
+    }
+});
+</script>
 
 </body>
 </html>
