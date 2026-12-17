@@ -1,86 +1,77 @@
 
-/* =================================
+/* =====================================
    CONFIGURACIÓN GENERAL
-================================= */
+===================================== */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
+    padding: 0;
     font-family: Arial, sans-serif;
     background-color: #f1f5e9;
     color: #333;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 main {
     flex: 1;
 }
 
-.main {
-    padding: 20px;
-}
-
-/* =================================
-   ENCABEZADO
-================================= */
+/* =====================================
+   ENCABEZADO GENERAL
+===================================== */
 
 header {
+    position: relative;
     background-color: #245c35;
     color: white;
-    padding: 20px 30px;
-    position: relative;
     text-align: center;
+    padding: 30px 20px 40px;
+    min-height: 300px;
 }
 
-/* LOGOS */
-
-.marco-izquierdo {
+.marco-izquierdo,
+.marco-derecho {
     position: absolute;
-    top: 37px;
-    left: 50px;
+    top: 60px;
     width: 120px;
     height: 120px;
     object-fit: contain;
-    border: 3px solid #d6bd64;
-    border-radius: 10px;
-    background-color: white;
+}
+
+.marco-izquierdo {
+    left: 6%;
 }
 
 .marco-derecho {
-    position: absolute;
-    top: 37px;
-    right: 50px;
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-    border: 3px solid #d6bd64;
-    border-radius: 10px;
-    background-color: white;
+    right: 6%;
 }
-
-/* TÍTULO */
 
 .title {
     width: fit-content;
-    margin: 0 auto 25px;
-    font-family: Arial, sans-serif;
-    background-color: #143b24;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
-    text-align: center;
+    max-width: 65%;
+    margin: 0 auto 45px;
+    padding: 12px 30px;
     font-size: 30px;
+    color: white;
+    background-color: #143b24;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* =================================
+/* =====================================
    MENÚ DE NAVEGACIÓN
-================================= */
+===================================== */
 
 .menu-movil {
     display: none;
@@ -90,371 +81,253 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: row;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 15px;
-    padding: 11px;
+    gap: 20px;
+    width: 75%;
+    margin: 0 auto;
 }
 
 .menu-desplegable a {
+    min-width: 135px;
     color: white;
-    text-decoration: none;
     background-color: #376b40;
-    padding: 12px 22px;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px 20px;
     border-radius: 8px;
-    box-shadow: 0 5px 0 #142f1a;
-    transition: 0.3s;
-    font-family: Arial, sans-serif;
+    font-weight: bold;
+    transition: background-color 0.3s;
 }
 
 .menu-desplegable a:hover {
-    color: #d6bd64;
-    background-color: #5b8c60;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 12px rgba(0,0,0,0.3);
+    background-color: #143b24;
 }
 
-/* =================================
-   PÁGINA DE INICIO
-================================= */
+.cerrar-menu {
+    display: none;
+}
+
+.fondo-menu {
+    display: none;
+}
+
+/* =====================================
+   BIENVENIDA
+===================================== */
 
 .bienvenida {
-    width: min(1000px, 92%);
-    margin: 28px auto;
-    padding: 18px;
-    background: #dcebd3;
-    border-radius: 20px;
-    box-shadow: 0 4px 14px rgba(20,55,85,0.09);
+    width: 93%;
+    margin: 25px auto;
+    padding: 15px;
+    background-color: #dcebd3;
+    border-radius: 12px;
+    text-align: center;
 }
 
 .bienvenida img {
+    width: 100%;
     height: 490px;
-    width: 93%;
-    display: block;
-    margin: 0 auto;
-    padding: 15px;
-    border-radius: 27px;
     object-fit: cover;
+    border-radius: 10px;
 }
 
-.bienvenida h2.h2 {
-    text-align: center;
+/* =====================================
+   NOSOTROS Y PROYECTO
+===================================== */
+
+.nosotros,
+.proyecto {
+    width: 93%;
+    margin: 25px auto;
     padding: 20px;
-    margin-top: 0;
-    margin-bottom: 0;
+    background-color: #dcebd3;
+    border-radius: 12px;
 }
 
-.bienvenida p.p {
-    text-align: center;
-    padding: 0;
-    margin-top: 0;
-    margin-bottom: 15px;
-    line-height: 1.7;
-}
-
-/* =================================
-   PÁGINA NOSOTROS
-================================= */
-
-.nosotros {
-    width: 90%;
-    max-width: 1150px;
-    margin: 35px auto;
-}
-
-.titulo-nosotros {
-    text-align: center;
-    font-size: 32px;
+.nosotros h2,
+.proyecto h2,
+.bienvenida h2,
+.contacto h2 {
     color: #245c35;
-    margin-bottom: 35px;
 }
 
-.introduccion-nosotros {
-    max-width: 850px;
-    margin: 0 auto 40px;
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.8;
+/* =====================================
+   IMÁGENES
+===================================== */
+
+img {
+    max-width: 100%;
+    height: auto;
 }
-
-/* =================================
-   BLOQUES TIPO INFOGRAFÍA
-================================= */
-
-.infografia {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-    background-color: white;
-    padding: 30px;
-    margin-bottom: 35px;
-    border-radius: 20px;
-    border-left: 7px solid #245c35;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-    transition: 0.3s;
-}
-
-.infografia:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 9px 20px rgba(0,0,0,0.18);
-}
-
-/* SEGUNDO BLOQUE INVERTIDO */
-
-.infografia.inverso {
-    flex-direction: row-reverse;
-    border-left: none;
-    border-right: 7px solid #d6bd64;
-}
-
-/* ALTERNANCIA SOLO EN NOSOTROS */
-
-.nosotros .infografia {
-    flex-direction: row-reverse;
-    border-left: none;
-    border-right: 7px solid #d6bd64;
-}
-
-.nosotros .infografia.inverso {
-    flex-direction: row;
-    border-right: none;
-    border-left: 7px solid #245c35;
-}
-
-/* TEXTO */
-
-.informacion {
-    flex: 1;
-}
-
-.numero {
-    display: inline-block;
-    background-color: #245c35;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-.informacion h3 {
-    color: #245c35;
-    font-size: 25px;
-    margin: 18px 0;
-}
-
-.informacion p {
-    color: #444;
-    font-size: 17px;
-    line-height: 1.8;
-    text-align: justify;
-}
-
-/* IMÁGENES */
 
 .imagen {
-    flex: 1;
+    width: 100%;
+    margin: 20px auto;
+    text-align: center;
 }
 
 .imagen img {
     width: 100%;
     height: 300px;
     object-fit: cover;
-    border-radius: 15px;
-    display: block;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 10px;
 }
 
-/* =================================
+/* =====================================
+   INFOGRAFÍAS
+===================================== */
+
+.infografia {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px auto;
+}
+
+.infografia img {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* =====================================
    MENSAJE FINAL
-================================= */
+===================================== */
 
 .mensaje-final {
+    width: 93%;
+    margin: 25px auto;
+    padding: 20px;
     background-color: #dcebd3;
-    padding: 25px;
-    border-radius: 18px;
+    border-left: 6px solid #d6bd64;
+    border-radius: 10px;
     text-align: center;
-    margin-top: 40px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
 }
 
-.mensaje-final h3 {
-    color: #245c35;
-    font-size: 25px;
-}
-
-.mensaje-final p {
-    font-size: 17px;
-    line-height: 1.7;
-    color: #333;
-}
-
-/* =================================
-   PÁGINA PROYECTO
-================================= */
-
-.proyecto {
-    width: 90%;
-    max-width: 1150px;
-    margin: 35px auto;
-}
-
-.proyecto > h2 {
-    text-align: center;
-    font-size: 32px;
-    color: #245c35;
-    margin-bottom: 35px;
-}
-
-.infografia .informacion h3 {
-    color: #245c35;
-    font-size: 25px;
-    margin: 18px 0;
-}
-
-/* =================================
-   OTRAS SECCIONES
-================================= */
+/* =====================================
+   CONTACTOS
+===================================== */
 
 .contacto {
+    width: 93%;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #dcebd3;
+    border-radius: 12px;
+}
+
+/* =====================================
+   FORMULARIOS
+===================================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #999;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #245c35;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #143b24;
+}
+
+/* =====================================
+   TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+}
+
+th,
+td {
+    border: 1px solid #999;
     padding: 10px;
-}
-
-.opinion {
-    padding: 1px;
-}
-
-.ubicacion {
-    padding: 40px;
-}
-
-.contacto,
-.ubicacion {
     text-align: center;
 }
 
-.contacto h2,
-.opinion h2,
-.ubicacion h2 {
-    text-align: center;
+th {
+    background-color: #245c35;
+    color: white;
 }
 
-/* =================================
-   TÍTULOS GENERALES
-================================= */
+/* =====================================
+   MAPA
+===================================== */
+
+iframe {
+    width: 100%;
+    max-width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: #143b24;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+footer a {
+    color: #d6bd64;
+}
 
 h2 {
     color: #245c35;
 }
 
-/* =================================
-   FORMULARIOS
-================================= */
-
-.form {
-    background-color: white;
-    padding: 20px;
-    max-width: 500px;
-    border-radius: 10px;
-    margin: 0 auto;
-}
-
-form {
-    background-color: white;
-    padding: 20px;
-    max-width: 500px;
-    border-radius: 10px;
-}
-
-input,
-textarea {
-    width: 95%;
-    padding: 10px;
-    margin: 10px 0;
-    display: block;
-}
-
-textarea {
-    height: 100px;
-}
-
-/* =================================
-   BOTONES
-================================= */
-
-button {
-    background-color: #245c35;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    cursor: pointer;
-}
-
-section button {
-    height: 50px;
-    width: 18%;
-    display: block;
-    margin: 0 auto;
-    padding: 0;
-    border-radius: 10px;
-}
-
-/* =================================
-   MAPAS
-================================= */
-
-iframe {
-    width: 80%;
-    height: 485px;
-    border: none;
-    border-radius: 35px;
-    display: block;
-    margin: 0 auto;
-}
-
-/* =================================
-   PIE DE PÁGINA
-================================= */
-
-footer {
-    background-color: #654321;
-    color: #d6bd64;
-    text-align: center;
-    padding: 30px;
-    box-shadow: 0 -5px 15px rgba(0,0,0,0.4);
-}
-
-/* =================================
-   DISEÑO RESPONSIVE
-================================= */
+/* =====================================
+   CELULARES: AJUSTES GENERALES
+===================================== */
 
 @media (max-width: 700px) {
 
-    /* HEADER */
-
-    header {
-        padding: 15px 10px;
-    }
-
-    .marco-derecho,
-    .marco-izquierdo {
-        position: static;
-        width: 60px;
-        height: 60px;
-        display: inline-block;
-        margin: 5px 12px;
-    }
-
-    .title {
-        font-size: 22px;
-        margin: 10px auto 20px;
-        padding: 12px 18px;
-    }
-
-    /* INICIO */
-
-    .bienvenida {
+    .bienvenida,
+    .nosotros,
+    .proyecto,
+    .contacto,
+    .mensaje-final {
         width: 95%;
         padding: 12px;
     }
@@ -466,161 +339,133 @@ footer {
         object-fit: contain;
     }
 
-    .bienvenida p.p br {
-        display: none;
-    }
-
-    /* NOSOTROS Y PROYECTO */
-
-    .nosotros,
-    .proyecto {
-        width: 95%;
-        margin: 25px auto;
-    }
-
-    .titulo-nosotros,
-    .proyecto > h2 {
-        font-size: 26px;
-    }
-
-    .infografia,
-    .infografia.inverso {
-        flex-direction: column;
-        padding: 20px;
-        gap: 15px;
-        border-left: 6px solid #245c35;
-        border-right: none;
-    }
-
-    .nosotros .infografia,
-    .nosotros .infografia.inverso {
-        flex-direction: column;
-    }
-
-    .informacion {
-        width: 100%;
-    }
-
-    .informacion h3 {
-        font-size: 21px;
-    }
-
-    .informacion p {
-        font-size: 15px;
-    }
-
-    .imagen {
-        width: 100%;
-    }
-
     .imagen img {
         width: 100%;
         height: 220px;
         object-fit: cover;
     }
 
-    .mensaje-final {
-        padding: 20px;
+    .infografia {
+        flex-direction: column;
     }
 
-    /* CONTACTOS */
+    .infografia img {
+        width: 100%;
+        height: auto;
+    }
 
     iframe {
-        width: 95%;
         height: 350px;
     }
 
-    footer {
-        padding: 20px;
+    table {
         font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 6px;
     }
 }
 
-/* =================================
-   MENÚ LATERAL ESTILO GITHUB
-================================= */
+/* =====================================
+   ENCABEZADO COMPACTO PARA CELULARES
+   VERTICAL
+===================================== */
 
-@media (max-width: 700px) {
+@media (max-width: 700px) and (orientation: portrait) {
+
+    header {
+        position: relative;
+        min-height: 145px;
+        padding: 12px 8px 15px;
+    }
 
     /* BOTÓN DE LAS TRES RAYITAS */
 
     .menu-movil {
         display: block;
         position: absolute;
-        top: 15px;
+        top: 20px;
         left: 12px;
-        z-index: 1002;
-
-        width: 52px;
-        height: 52px;
-        padding: 0;
-
-        background-color: #143b24;
-        color: white;
-        border: 1px solid rgba(255,255,255,0.35);
-        border-radius: 9px;
-
-        font-size: 27px;
-        line-height: 1;
-    }
-
-    /* POSICIÓN DE LOS LOGOS */
-
-    .marco-izquierdo {
-        position: absolute;
-        top: 15px;
-        left: 75px;
         width: 55px;
         height: 55px;
-        margin: 0;
+        padding: 0;
+        font-size: 27px;
+        z-index: 1002;
+        background-color: #143b24;
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 8px;
+    }
+
+    /* LÍNEA VERTICAL DESPUÉS DEL BOTÓN */
+
+    header::after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 78px;
+        height: 55px;
+        width: 2px;
+        background-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* LOS DOS LOGOS */
+
+    .marco-izquierdo,
+    .marco-derecho {
+        position: absolute;
+        top: 18px;
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+    }
+
+    .marco-izquierdo {
+        left: 105px;
+        right: auto;
     }
 
     .marco-derecho {
-        position: absolute;
-        top: 15px;
-        right: 12px;
-        width: 55px;
-        height: 55px;
-        margin: 0;
+        right: 18px;
+        left: auto;
     }
+
+    /* TÍTULO MÁS PEQUEÑO */
 
     .title {
-        width: 100%;
-        margin: 80px auto 15px;
-        font-size: 22px;
+        width: fit-content;
+        max-width: 90%;
+        margin: 88px auto 0;
+        padding: 8px 16px;
+        font-size: 21px;
+        line-height: 1.2;
+        border-radius: 12px;
     }
 
-    /* PANEL LATERAL */
+    /* SUBMENÚ LATERAL ESTILO GITHUB */
 
     .menu-desplegable {
         display: flex;
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
-        flex-wrap: nowrap;
         gap: 8px;
-
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
-
-        width: 82%;
+        width: 80%;
         max-width: 380px;
         height: 100vh;
-        height: 100dvh;
-
-        margin: 0;
-        padding: 85px 15px 25px;
-
         background-color: #0d1117;
-        border-right: 1px solid #30363d;
-
+        padding: 75px 15px 25px;
         z-index: 1001;
-        overflow-y: auto;
-
         transform: translateX(-105%);
         transition: transform 0.3s ease;
+        overflow-y: auto;
+        margin: 0;
+        border-right: 1px solid #30363d;
     }
 
     .menu-desplegable.mostrar {
@@ -630,24 +475,17 @@ footer {
     .menu-desplegable a {
         display: block;
         width: 100%;
-        padding: 14px 15px;
-
         color: #f0f6fc;
         background-color: transparent;
-
         text-align: left;
+        padding: 13px 15px;
+        border-radius: 8px;
         text-decoration: none;
         font-size: 17px;
-
-        border-radius: 8px;
-        box-shadow: none;
     }
 
     .menu-desplegable a:hover {
-        color: white;
         background-color: #21262d;
-        transform: none;
-        box-shadow: none;
     }
 
     /* BOTÓN PARA CERRAR */
@@ -657,73 +495,101 @@ footer {
         position: absolute;
         top: 15px;
         right: 15px;
-
-        width: 40px;
-        height: 40px;
-        padding: 0;
-
+        width: 38px;
+        height: 38px;
         background-color: transparent;
         color: #8b949e;
-
-        border: none;
-        font-size: 32px;
-        line-height: 1;
+        font-size: 30px;
+        padding: 0;
     }
 
     /* FONDO OSCURO */
-
-    .fondo-menu {
-        display: none;
-    }
 
     .fondo-menu.mostrar {
         display: block;
         position: fixed;
         inset: 0;
-
-        background-color: rgba(0,0,0,0.65);
-
+        background-color: rgba(0, 0, 0, 0.65);
         z-index: 1000;
     }
 }
 
-/* =================================
-   CELULARES EN HORIZONTAL
-================================= */
+/* =====================================
+   CELULARES HORIZONTALES
+===================================== */
 
 @media (max-width: 700px) and (orientation: landscape) {
 
+    header {
+        min-height: 230px;
+        padding: 15px 10px 25px;
+    }
+
+    /* LOGOS A LOS EXTREMOS */
+
+    .marco-izquierdo,
+    .marco-derecho {
+        position: absolute;
+        top: 35px;
+        width: 75px;
+        height: 75px;
+        object-fit: contain;
+    }
+
+    .marco-izquierdo {
+        left: 5%;
+    }
+
+    .marco-derecho {
+        right: 5%;
+    }
+
+    /* TÍTULO CENTRADO */
+
+    .title {
+        width: fit-content;
+        max-width: 65%;
+        margin: 10px auto 25px;
+        padding: 8px 18px;
+        font-size: 23px;
+    }
+
+    /* MENÚ CENTRADO */
+
     .menu-movil {
-        display: block;
+        display: none;
     }
 
     .menu-desplegable {
-        flex-direction: column;
-    }
-}
-
-/* =================================
-   OPTIMIZACIÓN DE IMÁGENES
-================================= */
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-.imagen img {
-    width: 100%;
-    object-fit: cover;
-}
-
-@media (max-width: 700px) {
-
-    .imagen img {
-        height: 220px;
-    }
-
-    .bienvenida img {
+        display: flex;
+        position: static;
+        transform: none;
+        width: 75%;
         height: auto;
-        max-height: 300px;
+        max-width: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin: 0 auto;
+        padding: 0;
+        background-color: transparent;
+        border: none;
+        overflow: visible;
+    }
+
+    .menu-desplegable a {
+        width: auto;
+        min-width: 100px;
+        padding: 10px 14px;
+        text-align: center;
+        font-size: 15px;
+        background-color: #376b40;
+    }
+
+    .cerrar-menu,
+    .fondo-menu {
+        display: none !important;
     }
 }
