@@ -20,11 +20,35 @@
     <button type="button" class="menu-movil"
         aria-expanded="false"
         aria-label="Abrir navegación"
-        onclick="const menu=this.nextElementSibling; const abierto=menu.classList.toggle('mostrar'); this.setAttribute('aria-expanded', abierto);">
+        onclick="
+            const menu = document.querySelector('.menu-desplegable');
+            const fondo = document.querySelector('.fondo-menu');
+            const abierto = menu.classList.toggle('mostrar');
+            fondo.classList.toggle('mostrar', abierto);
+            this.setAttribute('aria-expanded', abierto);
+        ">
         ☰
     </button>
 
+    <div class="fondo-menu"
+        onclick="
+            document.querySelector('.menu-desplegable').classList.remove('mostrar');
+            this.classList.remove('mostrar');
+            document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
+        ">
+    </div>
+
     <nav class="menu-desplegable">
+        <button type="button" class="cerrar-menu"
+            aria-label="Cerrar navegación"
+            onclick="
+                document.querySelector('.menu-desplegable').classList.remove('mostrar');
+                document.querySelector('.fondo-menu').classList.remove('mostrar');
+                document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
+            ">
+            ×
+        </button>
+
         <a href="inicio.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
         <a href="proyecto.html">Proyecto</a>
@@ -54,7 +78,9 @@
         </div>
 
         <div class="imagen">
-            <img src="Proyecto1.JPG" alt="Sistema de riego automático">
+            <img src="Proyecto1.JPG"
+                 alt="Sistema de riego automático"
+                 loading="lazy">
         </div>
     </div>
 
@@ -77,7 +103,9 @@
         </div>
 
         <div class="imagen">
-            <img src="Proyecto2.JPG" alt="Funcionamiento del sistema">
+            <img src="Proyecto2.JPG"
+                 alt="Funcionamiento del sistema"
+                 loading="lazy">
         </div>
     </div>
 
@@ -97,7 +125,9 @@
         </div>
 
         <div class="imagen">
-            <img src="Proyecto3.JPG" alt="Investigación de sensores de pH">
+            <img src="Proyecto3.JPG"
+                 alt="Investigación de sensores de pH"
+                 loading="lazy">
         </div>
     </div>
 

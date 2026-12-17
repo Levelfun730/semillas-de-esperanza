@@ -1,3 +1,4 @@
+
 /* =================================
    CONFIGURACIÓN GENERAL
 ================================= */
@@ -23,7 +24,6 @@ main {
 .main {
     padding: 20px;
 }
-
 
 /* =================================
    ENCABEZADO
@@ -78,7 +78,6 @@ header {
     font-size: 30px;
 }
 
-
 /* =================================
    MENÚ DE NAVEGACIÓN
 ================================= */
@@ -114,7 +113,6 @@ header {
     transform: translateY(-3px);
     box-shadow: 0 8px 12px rgba(0,0,0,0.3);
 }
-
 
 /* =================================
    PÁGINA DE INICIO
@@ -154,7 +152,6 @@ header {
     line-height: 1.7;
 }
 
-
 /* =================================
    PÁGINA NOSOTROS
 ================================= */
@@ -179,7 +176,6 @@ header {
     font-size: 17px;
     line-height: 1.8;
 }
-
 
 /* =================================
    BLOQUES TIPO INFOGRAFÍA
@@ -270,7 +266,6 @@ header {
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-
 /* =================================
    MENSAJE FINAL
 ================================= */
@@ -295,7 +290,6 @@ header {
     color: #333;
 }
 
-
 /* =================================
    PÁGINA PROYECTO
 ================================= */
@@ -318,7 +312,6 @@ header {
     font-size: 25px;
     margin: 18px 0;
 }
-
 
 /* =================================
    OTRAS SECCIONES
@@ -347,7 +340,6 @@ header {
     text-align: center;
 }
 
-
 /* =================================
    TÍTULOS GENERALES
 ================================= */
@@ -355,7 +347,6 @@ header {
 h2 {
     color: #245c35;
 }
-
 
 /* =================================
    FORMULARIOS
@@ -409,7 +400,6 @@ section button {
     border-radius: 10px;
 }
 
-
 /* =================================
    MAPAS
 ================================= */
@@ -423,7 +413,6 @@ iframe {
     margin: 0 auto;
 }
 
-
 /* =================================
    PIE DE PÁGINA
 ================================= */
@@ -435,7 +424,6 @@ footer {
     padding: 30px;
     box-shadow: 0 -5px 15px rgba(0,0,0,0.4);
 }
-
 
 /* =================================
    DISEÑO RESPONSIVE
@@ -475,6 +463,7 @@ footer {
         width: 100%;
         height: auto;
         max-height: 300px;
+        object-fit: contain;
     }
 
     .bienvenida p.p br {
@@ -526,8 +515,7 @@ footer {
 
     .imagen img {
         width: 100%;
-        height: auto;
-        max-height: 300px;
+        height: 220px;
         object-fit: cover;
     }
 
@@ -548,22 +536,40 @@ footer {
     }
 }
 
-
 /* =================================
-   MENÚ EN CELULARES VERTICALES
+   MENÚ LATERAL ESTILO GITHUB
 ================================= */
 
-@media (max-width: 700px) and (orientation: portrait) {
+@media (max-width: 700px) {
 
-    header {
-        padding: 15px 8px;
+    /* BOTÓN DE LAS TRES RAYITAS */
+
+    .menu-movil {
+        display: block;
+        position: absolute;
+        top: 15px;
+        left: 12px;
+        z-index: 1002;
+
+        width: 52px;
+        height: 52px;
+        padding: 0;
+
+        background-color: #143b24;
+        color: white;
+        border: 1px solid rgba(255,255,255,0.35);
+        border-radius: 9px;
+
+        font-size: 27px;
+        line-height: 1;
     }
+
+    /* POSICIÓN DE LOS LOGOS */
 
     .marco-izquierdo {
         position: absolute;
         top: 15px;
-        left: 12px;
-        right: auto;
+        left: 75px;
         width: 55px;
         height: 55px;
         margin: 0;
@@ -573,7 +579,6 @@ footer {
         position: absolute;
         top: 15px;
         right: 12px;
-        left: auto;
         width: 55px;
         height: 55px;
         margin: 0;
@@ -581,36 +586,106 @@ footer {
 
     .title {
         width: 100%;
-        margin: 65px auto 15px;
+        margin: 80px auto 15px;
         font-size: 22px;
     }
 
-    .menu-movil {
-        display: block;
-        width: 150px;
-        margin: 10px auto;
-        border-radius: 8px;
-        font-size: 16px;
-    }
+    /* PANEL LATERAL */
 
     .menu-desplegable {
-        display: none;
+        display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        margin-top: 10px;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 8px;
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: 82%;
+        max-width: 380px;
+        height: 100vh;
+        height: 100dvh;
+
+        margin: 0;
+        padding: 85px 15px 25px;
+
+        background-color: #0d1117;
+        border-right: 1px solid #30363d;
+
+        z-index: 1001;
+        overflow-y: auto;
+
+        transform: translateX(-105%);
+        transition: transform 0.3s ease;
     }
 
     .menu-desplegable.mostrar {
-        display: flex;
+        transform: translateX(0);
     }
 
     .menu-desplegable a {
-        width: 85%;
-        text-align: center;
+        display: block;
+        width: 100%;
+        padding: 14px 15px;
+
+        color: #f0f6fc;
+        background-color: transparent;
+
+        text-align: left;
+        text-decoration: none;
+        font-size: 17px;
+
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .menu-desplegable a:hover {
+        color: white;
+        background-color: #21262d;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* BOTÓN PARA CERRAR */
+
+    .cerrar-menu {
+        display: block;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+
+        width: 40px;
+        height: 40px;
+        padding: 0;
+
+        background-color: transparent;
+        color: #8b949e;
+
+        border: none;
+        font-size: 32px;
+        line-height: 1;
+    }
+
+    /* FONDO OSCURO */
+
+    .fondo-menu {
+        display: none;
+    }
+
+    .fondo-menu.mostrar {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        background-color: rgba(0,0,0,0.65);
+
+        z-index: 1000;
     }
 }
-
 
 /* =================================
    CELULARES EN HORIZONTAL
@@ -619,13 +694,36 @@ footer {
 @media (max-width: 700px) and (orientation: landscape) {
 
     .menu-movil {
-        display: none;
+        display: block;
     }
 
     .menu-desplegable {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-direction: column;
+    }
+}
+
+/* =================================
+   OPTIMIZACIÓN DE IMÁGENES
+================================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.imagen img {
+    width: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 700px) {
+
+    .imagen img {
+        height: 220px;
+    }
+
+    .bienvenida img {
+        height: auto;
+        max-height: 300px;
     }
 }

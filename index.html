@@ -20,11 +20,35 @@
     <button type="button" class="menu-movil"
         aria-expanded="false"
         aria-label="Abrir navegación"
-        onclick="const menu=this.nextElementSibling; const abierto=menu.classList.toggle('mostrar'); this.setAttribute('aria-expanded', abierto);">
+        onclick="
+            const menu = document.querySelector('.menu-desplegable');
+            const fondo = document.querySelector('.fondo-menu');
+            const abierto = menu.classList.toggle('mostrar');
+            fondo.classList.toggle('mostrar', abierto);
+            this.setAttribute('aria-expanded', abierto);
+        ">
         ☰
     </button>
 
+    <div class="fondo-menu"
+        onclick="
+            document.querySelector('.menu-desplegable').classList.remove('mostrar');
+            this.classList.remove('mostrar');
+            document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
+        ">
+    </div>
+
     <nav class="menu-desplegable">
+        <button type="button" class="cerrar-menu"
+            aria-label="Cerrar navegación"
+            onclick="
+                document.querySelector('.menu-desplegable').classList.remove('mostrar');
+                document.querySelector('.fondo-menu').classList.remove('mostrar');
+                document.querySelector('.menu-movil').setAttribute('aria-expanded', 'false');
+            ">
+            ×
+        </button>
+
         <a href="inicio.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
         <a href="proyecto.html">Proyecto</a>
@@ -36,14 +60,15 @@
     <section class="bienvenida">
         <h2 class="h2">¡Bienvenidos a Semillas de Esperanza!</h2>
 
-        <p class="p">Semilla de Esperanza es un proyecto científico y tecnológico que busca promover el
+        <p class="p">
+            Semilla de Esperanza es un proyecto científico y tecnológico que busca promover el
             <br>cuidado del medioambiente mediante la creación de un sistema de riego automático.
             <br>Nuestra iniciativa nace con el propósito de aprovechar mejor el agua, facilitar el cuidado
             <br>de las plantas y demostrar cómo la tecnología puede ayudar a resolver problemas de
             <br>nuestro entorno escolar.
         </p>
 
-        <img src="Index2.JPG" alt="Proyecto Semillas de Esperanza">
+        <img src="Index2.JPG" alt="Proyecto Semillas de Esperanza" loading="lazy">
     </section>
 </main>
 
