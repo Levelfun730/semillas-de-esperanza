@@ -1,4 +1,3 @@
-
 /* =================================
    CONFIGURACIÓN GENERAL
 ================================= */
@@ -579,7 +578,7 @@ footer {
 }
 
 /* =================================
-   MENÚ LATERAL ESTILO GITHUB
+   MENÚ LATERAL VERDE NATURAL
    CELULARES VERTICALES Y HORIZONTALES
 ================================= */
 
@@ -627,8 +626,8 @@ footer {
         margin: 0;
         padding: 75px 15px 25px;
 
-        background-color: #0d1117;
-        border-right: 1px solid #30363d;
+        background-color: #1b4332;
+        border-right: 1px solid #40916c;
 
         z-index: 1001;
         overflow-y: auto;
@@ -648,8 +647,8 @@ footer {
         width: 100%;
         padding: 14px 15px;
 
-        color: #f0f6fc;
-        background-color: transparent;
+        color: #f1f5e9;
+        background-color: #2d6a4f;
 
         text-align: left;
         text-decoration: none;
@@ -660,8 +659,8 @@ footer {
     }
 
     .menu-desplegable a:hover {
-        color: white;
-        background-color: #21262d;
+        background-color: #40916c;
+        color: #ffffff;
         transform: none;
         box-shadow: none;
     }
@@ -678,7 +677,7 @@ footer {
         height: 38px;
         padding: 0;
 
-        color: #8b949e;
+        color: #f1f5e9;
         background-color: transparent;
 
         font-size: 30px;
@@ -689,7 +688,7 @@ footer {
 
     .cerrar-menu:hover {
         color: white;
-        background-color: #21262d;
+        background-color: #2d6a4f;
     }
 
     /* FONDO OSCURO */
@@ -698,7 +697,7 @@ footer {
         display: block;
         position: fixed;
         inset: 0;
-        background-color: rgba(0,0,0,0.65);
+        background: rgba(20, 59, 36, 0.65);
         z-index: 1000;
     }
 }
