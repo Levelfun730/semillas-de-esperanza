@@ -668,39 +668,65 @@ footer {
 }
 
 /* =================================
-   LOGOS EN CELULAR HORIZONTAL
+   ENCABEZADO PARA CELULAR HORIZONTAL
 ================================= */
 
-@media (max-width: 700px) and (orientation: landscape) {
+@media (orientation: landscape) and (max-width: 900px) {
 
     header {
         position: relative;
-        min-height: 120px;
-        padding: 15px 90px;
+        padding: 15px 75px 20px;
+        min-height: auto;
+        text-align: center;
     }
 
-    .marco-izquierdo {
-        position: absolute;
-        top: 15px;
-        left: 25px;
-        width: 65px;
-        height: 65px;
-        margin: 0;
-    }
-
+    .marco-izquierdo,
     .marco-derecho {
         position: absolute;
         top: 15px;
-        right: 25px;
-        width: 65px;
-        height: 65px;
+        width: 55px;
+        height: 55px;
         margin: 0;
     }
 
+    .marco-izquierdo {
+        left: 10px;
+    }
+
+    .marco-derecho {
+        right: 10px;
+    }
+
     .title {
-        font-size: 22px;
-        margin: 10px auto 20px;
-        padding: 12px 15px;
+        display: block;
+        width: fit-content;
+        max-width: 75%;
+        margin: 5px auto 25px;
+        padding: 12px 18px;
+        font-size: 20px;
+        line-height: 1.2;
+        background-color: #143b24;
+        color: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    .menu-desplegable {
+        position: static;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 8px 0;
+        transform: none;
+    }
+
+    .menu-desplegable a {
+        padding: 10px 14px;
+        font-size: 14px;
     }
 }
 
@@ -716,56 +742,5 @@ footer {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
-    }
-}
-
-/* =================================
-   AJUSTE PARA CELULAR HORIZONTAL
-================================= */
-
-@media (orientation: landscape) and (max-height: 500px) {
-
-    header {
-        position: relative;
-        padding: 15px 100px 25px;
-        min-height: 0;
-    }
-
-    /* LOGO IZQUIERDO */
-
-    .marco-izquierdo {
-        position: absolute;
-        top: 37px;
-        left: 50px;
-        width: 100px;
-        height: 100px;
-        margin: 0;
-    }
-
-    /* LOGO DERECHO */
-
-    .marco-derecho {
-        position: absolute;
-        top: 37px;
-        right: 50px;
-        width: 100px;
-        height: 100px;
-        margin: 0;
-    }
-
-    /* TÍTULO */
-
-    .title {
-        font-size: 22px;
-        padding: 12px 15px;
-        margin: 10px auto 20px;
-    }
-
-    /* MENÚ DE NAVEGACIÓN */
-
-    .menu-desplegable {
-        position: relative;
-        margin-top: 35px;
-        padding: 11px;
     }
 }
