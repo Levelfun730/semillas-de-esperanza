@@ -132,11 +132,30 @@ header {
     border-radius: 10px;
 }
 
+.bienvenida h2 {
+    color: #245c35;
+}
+
 /* =====================================
-   NOSOTROS Y PROYECTO
+   SECCIÓN NOSOTROS
 ===================================== */
 
-.nosotros,
+.nosotros {
+    width: 93%;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #dcebd3;
+    border-radius: 12px;
+}
+
+.nosotros h2 {
+    color: #245c35;
+}
+
+/* =====================================
+   SECCIÓN PROYECTO
+===================================== */
+
 .proyecto {
     width: 93%;
     margin: 25px auto;
@@ -145,10 +164,7 @@ header {
     border-radius: 12px;
 }
 
-.nosotros h2,
-.proyecto h2,
-.bienvenida h2,
-.contacto h2 {
+.proyecto h2 {
     color: #245c35;
 }
 
@@ -218,6 +234,10 @@ img {
     padding: 20px;
     background-color: #dcebd3;
     border-radius: 12px;
+}
+
+.contacto h2 {
+    color: #245c35;
 }
 
 /* =====================================
@@ -313,6 +333,10 @@ footer a {
     color: #d6bd64;
 }
 
+/* =====================================
+   TÍTULOS
+===================================== */
+
 h2 {
     color: #245c35;
 }
@@ -322,6 +346,11 @@ h2 {
 ===================================== */
 
 @media (max-width: 700px) {
+
+    header {
+        min-height: 145px;
+        padding: 12px 8px 15px;
+    }
 
     .bienvenida,
     .nosotros,
@@ -369,16 +398,13 @@ h2 {
 }
 
 /* =====================================
-   ENCABEZADO COMPACTO PARA CELULARES
-   VERTICAL
+   CELULARES VERTICALES
 ===================================== */
 
 @media (max-width: 700px) and (orientation: portrait) {
 
     header {
-        position: relative;
         min-height: 145px;
-        padding: 12px 8px 15px;
     }
 
     /* BOTÓN DE LAS TRES RAYITAS */
@@ -392,13 +418,13 @@ h2 {
         height: 55px;
         padding: 0;
         font-size: 27px;
-        z-index: 1002;
         background-color: #143b24;
         border: 1px solid rgba(255,255,255,0.3);
         border-radius: 8px;
+        z-index: 1002;
     }
 
-    /* LÍNEA VERTICAL DESPUÉS DEL BOTÓN */
+    /* LÍNEA VERTICAL */
 
     header::after {
         content: "";
@@ -407,10 +433,10 @@ h2 {
         left: 78px;
         height: 55px;
         width: 2px;
-        background-color: rgba(255, 255, 255, 0.45);
+        background-color: rgba(255,255,255,0.45);
     }
 
-    /* LOS DOS LOGOS */
+    /* LOGOS */
 
     .marco-izquierdo,
     .marco-derecho {
@@ -423,15 +449,13 @@ h2 {
 
     .marco-izquierdo {
         left: 105px;
-        right: auto;
     }
 
     .marco-derecho {
         right: 18px;
-        left: auto;
     }
 
-    /* TÍTULO MÁS PEQUEÑO */
+    /* TÍTULO */
 
     .title {
         width: fit-content;
@@ -443,7 +467,7 @@ h2 {
         border-radius: 12px;
     }
 
-    /* SUBMENÚ LATERAL ESTILO GITHUB */
+    /* SUBMENÚ LATERAL */
 
     .menu-desplegable {
         display: flex;
@@ -451,18 +475,24 @@ h2 {
         align-items: stretch;
         justify-content: flex-start;
         gap: 8px;
+
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
+
         width: 80%;
         max-width: 380px;
         height: 100vh;
+
         background-color: #0d1117;
         padding: 75px 15px 25px;
+
         z-index: 1001;
+
         transform: translateX(-105%);
         transition: transform 0.3s ease;
+
         overflow-y: auto;
         margin: 0;
         border-right: 1px solid #30363d;
