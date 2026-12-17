@@ -1,4 +1,6 @@
-/* CONFIGURACIÓN GENERAL */
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
 
 * {
     box-sizing: border-box;
@@ -6,13 +8,12 @@
 
 body {
     margin: 0;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     background-color: #f1f5e9;
     color: #333;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    overflow-x: hidden;
 }
 
 main {
@@ -23,64 +24,80 @@ main {
     padding: 20px;
 }
 
-/* ENCABEZADO ORIGINAL */
+
+/* =================================
+   ENCABEZADO
+================================= */
 
 header {
     background-color: #245c35;
     color: white;
-    padding: 30px;
+    padding: 20px 30px;
     position: relative;
+    text-align: center;
+}
+
+/* LOGOS */
+
+.marco-izquierdo {
+    position: absolute;
+    top: 37px;
+    left: 50px;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border: 3px solid #d6bd64;
+    border-radius: 10px;
+    background-color: white;
 }
 
 .marco-derecho {
     position: absolute;
-    top: 50px;
-    left: 65px;
-    height: 100px;
-    width: 100px;
-    object-fit: cover;
-    border: 4px solid #d6bd64;
+    top: 37px;
+    right: 50px;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border: 3px solid #d6bd64;
     border-radius: 10px;
+    background-color: white;
 }
 
-.marco-izquierdo {
-    position: absolute;
-    top: 50px;
-    right: 65px;
-    height: 100px;
-    width: 100px;
-    object-fit: cover;
-    border: 4px solid #d6bd64;
-    border-radius: 10px;
-}
+/* TÍTULO */
 
 .title {
     width: fit-content;
-    margin: 0 auto 40px;
-    font-family: 'Inter', sans-serif;
+    margin: 0 auto 25px;
+    font-family: Arial, sans-serif;
     background-color: #143b24;
     color: white;
     padding: 15px 30px;
-    border-radius: 20px;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.7);
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
     text-align: center;
+    font-size: 30px;
 }
 
-.logo img {
-    width: 65px;
-    height: 65px;
+
+/* =================================
+   MENÚ DE NAVEGACIÓN
+================================= */
+
+.menu-movil {
+    display: none;
 }
 
-/* MENÚ */
-
-nav {
+.menu-desplegable {
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 15px;
-    margin-top: 20px;
+    margin-top: 15px;
+    padding: 11px;
 }
 
-nav a {
+.menu-desplegable a {
     color: white;
     text-decoration: none;
     background-color: #376b40;
@@ -88,17 +105,20 @@ nav a {
     border-radius: 8px;
     box-shadow: 0 5px 0 #142f1a;
     transition: 0.3s;
-    font-family: 'DM Serif Display', serif;
+    font-family: Arial, sans-serif;
 }
 
-nav a:hover {
+.menu-desplegable a:hover {
     color: #d6bd64;
     background-color: #5b8c60;
     transform: translateY(-3px);
     box-shadow: 0 8px 12px rgba(0,0,0,0.3);
 }
 
-/* BIENVENIDA */
+
+/* =================================
+   PÁGINA DE INICIO
+================================= */
 
 .bienvenida {
     width: min(1000px, 92%);
@@ -114,14 +134,14 @@ nav a:hover {
     width: 93%;
     display: block;
     margin: 0 auto;
-    padding: 0;
-    border-radius: 10px;
-    object-fit: contain;
+    padding: 15px;
+    border-radius: 27px;
+    object-fit: cover;
 }
 
 .bienvenida h2.h2 {
     text-align: center;
-    padding: 0;
+    padding: 20px;
     margin-top: 0;
     margin-bottom: 0;
 }
@@ -129,12 +149,180 @@ nav a:hover {
 .bienvenida p.p {
     text-align: center;
     padding: 0;
-    margin: 0 auto 15px;
-    line-height: 1.5;
-    overflow-wrap: break-word;
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.7;
 }
 
-/* CONTACTOS */
+
+/* =================================
+   PÁGINA NOSOTROS
+================================= */
+
+.nosotros {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.titulo-nosotros {
+    text-align: center;
+    font-size: 32px;
+    color: #245c35;
+    margin-bottom: 35px;
+}
+
+.introduccion-nosotros {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   BLOQUES TIPO INFOGRAFÍA
+================================= */
+
+.infografia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 35px;
+    border-radius: 20px;
+    border-left: 7px solid #245c35;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.infografia:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(0,0,0,0.18);
+}
+
+/* SEGUNDO BLOQUE INVERTIDO */
+
+.infografia.inverso {
+    flex-direction: row-reverse;
+    border-left: none;
+    border-right: 7px solid #d6bd64;
+}
+
+/* ALTERNANCIA SOLO EN NOSOTROS */
+
+.nosotros .infografia {
+    flex-direction: row-reverse;
+    border-left: none;
+    border-right: 7px solid #d6bd64;
+}
+
+.nosotros .infografia.inverso {
+    flex-direction: row;
+    border-right: none;
+    border-left: 7px solid #245c35;
+}
+
+/* TEXTO */
+
+.informacion {
+    flex: 1;
+}
+
+.numero {
+    display: inline-block;
+    background-color: #245c35;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.informacion h3 {
+    color: #245c35;
+    font-size: 25px;
+    margin: 18px 0;
+}
+
+.informacion p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* IMÁGENES */
+
+.imagen {
+    flex: 1;
+}
+
+.imagen img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+/* =================================
+   MENSAJE FINAL
+================================= */
+
+.mensaje-final {
+    background-color: #dcebd3;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    margin-top: 40px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+.mensaje-final h3 {
+    color: #245c35;
+    font-size: 25px;
+}
+
+.mensaje-final p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #333;
+}
+
+
+/* =================================
+   PÁGINA PROYECTO
+================================= */
+
+.proyecto {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.proyecto > h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #245c35;
+    margin-bottom: 35px;
+}
+
+.infografia .informacion h3 {
+    color: #245c35;
+    font-size: 25px;
+    margin: 18px 0;
+}
+
+
+/* =================================
+   OTRAS SECCIONES
+================================= */
 
 .contacto {
     padding: 10px;
@@ -159,73 +347,38 @@ nav a:hover {
     text-align: center;
 }
 
-/* SECCIONES */
 
-section {
-    padding: 5px;
-    margin: 20px;
+/* =================================
+   TÍTULOS GENERALES
+================================= */
+
+h2 {
+    color: #245c35;
 }
 
-section img {
-    width: 500px;
-    height: 500px;
-    max-width: 100%;
-    display: block;
-    margin: 0 auto;
-    padding: 0;
-    border-radius: 10px;
-    object-fit: contain;
-}
 
-section button {
-    height: 50px;
-    width: 18%;
-    min-width: 120px;
-    display: block;
-    margin: 0 auto;
-    padding: 0;
-    border-radius: 10px;
-}
-
-section h2 {
-    text-align: center;
-}
-
-section p {
-    text-align: center;
-}
-
-section a {
-    text-align: center;
-}
-
-/* FORMULARIO */
+/* =================================
+   FORMULARIOS
+================================= */
 
 .form {
     background-color: white;
     padding: 20px;
     max-width: 500px;
-    width: 100%;
     border-radius: 10px;
     margin: 0 auto;
-}
-
-h2 {
-    color: #245c35;
 }
 
 form {
     background-color: white;
     padding: 20px;
     max-width: 500px;
-    width: 100%;
     border-radius: 10px;
-    margin: 0 auto;
 }
 
-input, textarea {
+input,
+textarea {
     width: 95%;
-    max-width: 100%;
     padding: 10px;
     margin: 10px 0;
     display: block;
@@ -235,6 +388,34 @@ textarea {
     height: 100px;
 }
 
+
+/* =================================
+   TABLAS
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th,
+td {
+    border: 1px solid #999;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #245c35;
+    color: white;
+}
+
+
+/* =================================
+   BOTONES
+================================= */
+
 button {
     background-color: #245c35;
     color: white;
@@ -243,11 +424,22 @@ button {
     cursor: pointer;
 }
 
-/* MAPA */
+section button {
+    height: 50px;
+    width: 18%;
+    display: block;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 10px;
+}
+
+
+/* =================================
+   MAPAS
+================================= */
 
 iframe {
     width: 80%;
-    max-width: 100%;
     height: 485px;
     border: none;
     border-radius: 35px;
@@ -255,7 +447,10 @@ iframe {
     margin: 0 auto;
 }
 
-/* PIE DE PÁGINA */
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
 
 footer {
     background-color: #654321;
@@ -265,168 +460,196 @@ footer {
     box-shadow: 0 -5px 15px rgba(0,0,0,0.4);
 }
 
-/* ADAPTACIÓN PARA CELULARES */
+
+/* =================================
+   DISEÑO RESPONSIVE
+================================= */
 
 @media (max-width: 700px) {
 
-    /* ENCABEZADO */
-    /* Se conserva el diseño original del header. */
+    /* HEADER */
 
     header {
-        padding: 30px 10px;
+        padding: 15px 10px;
     }
 
-    .marco-derecho {
-        top: 15px;
-        left: 10px;
-        width: 55px;
-        height: 55px;
-    }
-
+    .marco-derecho,
     .marco-izquierdo {
-        top: 15px;
-        right: 10px;
-        width: 55px;
-        height: 55px;
+        position: static;
+        width: 60px;
+        height: 60px;
+        display: inline-block;
+        margin: 5px 12px;
     }
 
     .title {
-        width: 100%;
-        margin-top: 65px;
-        margin-bottom: 20px;
-        padding: 12px 5px;
         font-size: 22px;
-    }
-
-    /* MENÚ */
-
-    nav {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 10px;
-    }
-
-    nav a {
-        padding: 10px 13px;
-        font-size: 14px;
-    }
-
-    /* CONTENIDO GENERAL */
-
-    .main {
-        padding: 10px;
-    }
-
-    section {
-        margin: 12px 5px;
-    }
-
-    section img {
-        width: 100%;
-        height: auto;
-        max-width: 100%;
-    }
-
-    section button {
-        width: 60%;
+        margin: 10px auto 20px;
+        padding: 12px 18px;
     }
 
     /* INICIO */
 
     .bienvenida {
-        width: 100%;
-        margin: 15px auto;
+        width: 95%;
         padding: 12px;
     }
 
     .bienvenida img {
         width: 100%;
         height: auto;
-        max-height: 490px;
-        object-fit: contain;
+        max-height: 300px;
     }
 
-    .bienvenida h2.h2 {
-        font-size: 21px;
-    }
-
-    .bienvenida p.p {
-        text-align: center;
-        padding: 0 5px;
-        margin: 10px auto 15px;
-        font-size: 15px;
-        line-height: 1.5;
-        overflow-wrap: break-word;
+    .bienvenida p.p br {
+        display: none;
     }
 
     /* NOSOTROS Y PROYECTO */
 
     .nosotros,
     .proyecto {
-        width: 100%;
-        padding: 10px;
+        width: 95%;
+        margin: 25px auto;
     }
 
-    .infografia {
-        display: flex;
+    .titulo-nosotros,
+    .proyecto > h2 {
+        font-size: 26px;
+    }
+
+    .infografia,
+    .infografia.inverso {
         flex-direction: column;
-        padding: 30px;
-        gap: 35px;
-        margin-bottom: 35px;
-        background-color: #dcebd3;
-        border-radius: 20px;
+        padding: 20px;
+        gap: 15px;
+        border-left: 6px solid #245c35;
+        border-right: none;
     }
 
-    .infografia img {
+    .nosotros .infografia,
+    .nosotros .infografia.inverso {
+        flex-direction: column;
+    }
+
+    .informacion {
+        width: 100%;
+    }
+
+    .informacion h3 {
+        font-size: 21px;
+    }
+
+    .informacion p {
+        font-size: 15px;
+    }
+
+    .imagen {
+        width: 100%;
+    }
+
+    .imagen img {
         width: 100%;
         height: auto;
-        max-width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+    }
+
+    .mensaje-final {
+        padding: 20px;
     }
 
     /* CONTACTOS */
 
-    .contacto,
-    .opinion,
-    .ubicacion {
-        width: 100%;
-        padding: 10px;
-        margin: 10px 0;
+    iframe {
+        width: 95%;
+        height: 350px;
     }
 
-    .form,
-    form {
-        width: 100%;
-        max-width: 100%;
-        padding: 15px;
+    footer {
+        padding: 20px;
+        font-size: 14px;
+    }
+}
+
+
+/* =================================
+   MENÚ EN CELULARES VERTICALES
+================================= */
+
+@media (max-width: 700px) and (orientation: portrait) {
+
+    header {
+        padding: 15px 8px;
     }
 
-    input,
-    textarea {
+    .marco-izquierdo {
+        position: absolute;
+        top: 15px;
+        left: 12px;
+        right: auto;
+        width: 55px;
+        height: 55px;
+        margin: 0;
+    }
+
+    .marco-derecho {
+        position: absolute;
+        top: 15px;
+        right: 12px;
+        left: auto;
+        width: 55px;
+        height: 55px;
+        margin: 0;
+    }
+
+    .title {
         width: 100%;
+        margin: 65px auto 15px;
+        font-size: 22px;
+    }
+
+    .menu-movil {
+        display: block;
+        width: 150px;
+        margin: 10px auto;
+        border-radius: 8px;
         font-size: 16px;
     }
 
-    .contacto button,
-    .opinion button {
-        width: 60%;
-        min-width: 120px;
+    .menu-desplegable {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
     }
 
-    /* MAPA */
-
-    iframe {
-        width: 100%;
-        height: 300px;
-        border-radius: 15px;
+    .menu-desplegable.mostrar {
+        display: flex;
     }
 
-    /* PIE DE PÁGINA */
+    .menu-desplegable a {
+        width: 85%;
+        text-align: center;
+    }
+}
 
-    footer {
-        padding: 20px 10px;
-        font-size: 14px;
+
+/* =================================
+   CELULARES EN HORIZONTAL
+================================= */
+
+@media (max-width: 700px) and (orientation: landscape) {
+
+    .menu-movil {
+        display: none;
+    }
+
+    .menu-desplegable {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 }
