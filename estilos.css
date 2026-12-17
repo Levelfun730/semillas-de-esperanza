@@ -1,3 +1,4 @@
+
 /* =================================
    CONFIGURACIÓN GENERAL
 ================================= */
@@ -579,7 +580,6 @@ footer {
 
 /* =================================
    MENÚ LATERAL VERDE NATURAL
-   CELULARES VERTICALES Y HORIZONTALES
 ================================= */
 
 @media (max-width: 700px) {
@@ -703,10 +703,54 @@ footer {
 }
 
 /* =================================
+   LOGOS EN CELULAR HORIZONTAL
+================================= */
+
+@media (max-width: 700px) and (orientation: landscape) {
+
+    header {
+        position: relative;
+        min-height: 120px;
+        padding: 15px 90px;
+    }
+
+    /* LOGO IZQUIERDO */
+
+    .marco-izquierdo {
+        position: absolute;
+        top: 15px;
+        left: 20px;
+        width: 65px;
+        height: 65px;
+        margin: 0;
+    }
+
+    /* LOGO DERECHO */
+
+    .marco-derecho {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        width: 65px;
+        height: 65px;
+        margin: 0;
+    }
+
+    /* TÍTULO */
+
+    .title {
+        font-size: 22px;
+        margin: 10px auto 20px;
+        padding: 12px 15px;
+    }
+}
+
+/* =================================
    ACCESIBILIDAD
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
