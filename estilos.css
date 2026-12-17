@@ -585,8 +585,9 @@ footer {
 
     .marco-izquierdo {
         position: absolute;
-        top: 20px;
-        left: 5px;
+        top: 15px;
+        left: 12px;
+        right: auto;
         width: 55px;
         height: 55px;
         margin: 0;
@@ -594,8 +595,9 @@ footer {
 
     .marco-derecho {
         position: absolute;
-        top: 20px;
-        right: 5px;
+        top: 15px;
+        right: 12px;
+        left: auto;
         width: 55px;
         height: 55px;
         margin: 0;
