@@ -679,18 +679,18 @@ footer {
     .marco-izquierdo,
     .marco-derecho {
         position: absolute;
-        top: 35px;
+        top: 25px;
         width: 120px;
         height: 120px;
         margin: 0;
     }
 
     .marco-izquierdo {
-        left: 30px;
+        left: 45px;
     }
 
     .marco-derecho {
-        right: 30px;
+        right: 45px;
     }
 
     .title {
