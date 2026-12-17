@@ -572,7 +572,6 @@ footer {
 
     header {
         padding: 15px 8px;
-        min-height: 130px;
     }
 
     .marco-izquierdo {
@@ -595,19 +594,10 @@ footer {
         margin: 0;
     }
 
-    /* TÍTULO CENTRADO ENTRE LOS DOS LOGOS */
-
     .title {
-        position: absolute;
-        top: 22px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: calc(100% - 140px);
-        margin: 0;
-        padding: 10px 4px;
-        font-size: 19px;
-        line-height: 1.2;
-        text-align: center;
+        width: 100%;
+        margin: 65px auto 15px;
+        font-size: 22px;
     }
 
     /* BOTÓN CUADRADO ☰ */
@@ -615,8 +605,8 @@ footer {
     .menu-movil {
         display: block;
         position: absolute;
-        top: 85px;
-        left: 12px;
+        top: 15px;
+        left: 80px;
         z-index: 1001;
         width: 42px;
         height: 40px;
@@ -640,7 +630,7 @@ footer {
     .menu-desplegable {
         display: none;
         position: absolute;
-        top: 132px;
+        top: 62px;
         left: 12px;
         z-index: 1000;
         width: 220px;
