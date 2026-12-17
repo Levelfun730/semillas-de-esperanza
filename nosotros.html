@@ -12,7 +12,6 @@
 <body>
 
 <header class="encabezado">
-
     <img class="marco-izquierdo" src="Logo.png" alt="Logo San José">
     <img class="marco-derecho" src="SANJOSE.png" alt="Logo del proyecto">
 
@@ -20,8 +19,9 @@
 
     <button type="button" class="menu-movil"
         aria-expanded="false"
+        aria-label="Abrir navegación"
         onclick="const menu=this.nextElementSibling; const abierto=menu.classList.toggle('mostrar'); this.setAttribute('aria-expanded', abierto);">
-        ☰ MENÚ
+        ☰
     </button>
 
     <nav class="menu-desplegable">
@@ -30,7 +30,6 @@
         <a href="proyecto.html">Proyecto</a>
         <a href="contacto.html">Contactos</a>
     </nav>
-
 </header>
 
 <main>
