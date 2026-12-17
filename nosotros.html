@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,22 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nosotros - Semillas de Esperanza</title>
     <link rel="stylesheet" href="estilos.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-
 <body>
 
 <header class="encabezado">
 
     <img class="marco-izquierdo" src="Logo.png" alt="Logo San José">
+    <img class="marco-derecho" src="SANJOSE.png" alt="Logo del proyecto">
 
     <h1 class="title">Semillas de Esperanza</h1>
 
-    <img class="marco-derecho" src="SANJOSE.png" alt="Logo del proyecto">
+    <button type="button" class="menu-movil"
+        aria-expanded="false"
+        onclick="const menu=this.nextElementSibling; const abierto=menu.classList.toggle('mostrar'); this.setAttribute('aria-expanded', abierto);">
+        ☰ MENÚ
+    </button>
 
-    <nav>
+    <nav class="menu-desplegable">
         <a href="inicio.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
         <a href="proyecto.html">Proyecto</a>
@@ -30,49 +34,32 @@
 </header>
 
 <main>
-
 <section class="nosotros">
 
     <h2 class="titulo-nosotros">Conoce quiénes somos</h2>
 
-    <!-- PRIMER BLOQUE -->
-
     <div class="infografia">
-
         <div class="informacion">
-
             <span class="numero">01</span>
-
             <h3>¿Quiénes somos?</h3>
-
             <p>
-               Somos Semillas de Esperanza, un proyecto científico y tecnológico
+                Somos Semillas de Esperanza, un proyecto científico y tecnológico
                 comprometido con el cuidado del medio ambiente y el uso responsable
                 de los recursos naturales, promoviendo la conciencia ambiental
                 mediante ideas innovadoras y acciones que contribuyen
                 a construir un futuro más sostenible.
             </p>
-
         </div>
 
         <div class="imagen">
-
             <img src="nosotros.png" alt="Integrantes de Semillas de Esperanza">
-
         </div>
-
     </div>
 
-    <!-- SEGUNDO BLOQUE -->
-
     <div class="infografia inverso">
-
         <div class="informacion">
-
             <span class="numero">02</span>
-
             <h3>Nuestra misión</h3>
-
             <p>
                 Nuestra misión es desarrollar soluciones que ayuden
                 a cuidar el medio ambiente, fomentando el uso eficiente
@@ -82,27 +69,17 @@
                 También buscamos motivar a otras personas a participar
                 en actividades que favorezcan nuestro planeta.
             </p>
-
         </div>
 
         <div class="imagen">
-
             <img src="Nosotros1.JPG" alt="Actividades del proyecto">
-
         </div>
-
     </div>
 
-    <!-- TERCER BLOQUE -->
-
     <div class="infografia">
-
         <div class="informacion">
-
             <span class="numero">03</span>
-
             <h3>Nuestra visión y compromiso</h3>
-
             <p>
                 Queremos ser un ejemplo de cómo la educación,
                 la investigación y la tecnología pueden trabajar
@@ -112,33 +89,23 @@
                 y creando propuestas que contribuyan al bienestar
                 de nuestro entorno.
             </p>
-
         </div>
 
         <div class="imagen">
-
             <img src="Nosotros2.JPG" alt="Compromiso con el medio ambiente">
-
         </div>
-
     </div>
 
-    <!-- MENSAJE FINAL -->
-
     <div class="mensaje-final">
-
         <h3>🌍 Nuestra esperanza</h3>
-
         <p>
             Creemos que cuidar el planeta es responsabilidad de todos.
             Cada idea, cada esfuerzo y cada acción pueden sembrar
             esperanza para las próximas generaciones.
         </p>
-
     </div>
 
 </section>
-
 </main>
 
 <footer>

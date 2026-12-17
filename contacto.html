@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contactos - Semillas de Esperanza</title>
     <link rel="stylesheet" href="estilos.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -17,7 +17,13 @@
 
     <h1 class="title">Semillas de Esperanza</h1>
 
-    <nav>
+    <button type="button" class="menu-movil"
+        aria-expanded="false"
+        onclick="const menu=this.nextElementSibling; const abierto=menu.classList.toggle('mostrar'); this.setAttribute('aria-expanded', abierto);">
+        ☰ MENÚ
+    </button>
+
+    <nav class="menu-desplegable">
         <a href="inicio.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
         <a href="proyecto.html">Proyecto</a>
@@ -89,4 +95,4 @@
 </footer>
 
 </body>
-</html>
+</html>s
