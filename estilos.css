@@ -675,7 +675,7 @@ footer {
 
     header {
         position: relative;
-        min-height: 120px;
+        min-height: 150px;
         padding: 15px 90px;
     }
 
@@ -706,7 +706,7 @@ footer {
     /* MÁS ESPACIO ENTRE LOS LOGOS Y EL MENÚ */
 
     .menu-desplegable {
-        margin-top: 25px;
+        margin-top: 45px;
     }
 }
 
