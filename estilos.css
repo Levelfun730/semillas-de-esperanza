@@ -1,87 +1,64 @@
-/* =================================
-   CONFIGURACIÓN GENERAL
-================================= */
+
+/* CONFIGURACIÓN GENERAL */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
+    padding: 0;
     font-family: Arial, sans-serif;
     background-color: #f1f5e9;
     color: #333;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 main {
     flex: 1;
 }
 
-.main {
+/* ENCABEZADO */
+
+header {
+    position: relative;
+    background-color: #245c35;
+    color: white;
+    text-align: center;
     padding: 20px;
 }
 
-
-/* =================================
-   ENCABEZADO
-================================= */
-
-header {
-    background-color: #245c35;
-    color: white;
-    padding: 20px 30px;
-    position: relative;
-    text-align: center;
-}
-
-/* LOGOS */
-
-.marco-izquierdo {
+.marco-izquierdo,
+.marco-derecho {
     position: absolute;
-    top: 37px;
-    left: 50px;
+    top: 15px;
     width: 120px;
     height: 120px;
     object-fit: contain;
-    border: 3px solid #d6bd64;
-    border-radius: 10px;
-    background-color: white;
+}
+
+.marco-izquierdo {
+    left: 20px;
 }
 
 .marco-derecho {
-    position: absolute;
-    top: 37px;
-    right: 50px;
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-    border: 3px solid #d6bd64;
-    border-radius: 10px;
-    background-color: white;
+    right: 20px;
 }
-
-/* TÍTULO */
 
 .title {
-    width: fit-content;
-    margin: 0 auto 25px;
-    font-family: Arial, sans-serif;
-    background-color: #143b24;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
-    text-align: center;
+    width: 70%;
+    margin: 15px auto;
     font-size: 30px;
+    color: white;
 }
 
-
-/* =================================
-   MENÚ DE NAVEGACIÓN
-================================= */
+/* MENÚ DE NAVEGACIÓN */
 
 .menu-movil {
     display: none;
@@ -91,318 +68,186 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
     gap: 15px;
     margin-top: 15px;
-    padding: 11px;
 }
 
 .menu-desplegable a {
     color: white;
-    text-decoration: none;
     background-color: #376b40;
-    padding: 12px 22px;
+    text-decoration: none;
+    padding: 12px 20px;
     border-radius: 8px;
-    box-shadow: 0 5px 0 #142f1a;
-    transition: 0.3s;
-    font-family: Arial, sans-serif;
+    font-weight: bold;
+    transition: background-color 0.3s;
 }
 
 .menu-desplegable a:hover {
-    color: #d6bd64;
-    background-color: #5b8c60;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 12px rgba(0,0,0,0.3);
+    background-color: #143b24;
 }
 
-
-/* =================================
-   PÁGINA DE INICIO
-================================= */
+/* BIENVENIDA */
 
 .bienvenida {
-    width: min(1000px, 92%);
-    margin: 28px auto;
-    padding: 18px;
-    background: #dcebd3;
-    border-radius: 20px;
-    box-shadow: 0 4px 14px rgba(20,55,85,0.09);
+    width: 93%;
+    margin: 25px auto;
+    padding: 15px;
+    background-color: #dcebd3;
+    border-radius: 12px;
+    text-align: center;
 }
 
 .bienvenida img {
+    width: 100%;
     height: 490px;
-    width: 93%;
-    display: block;
-    margin: 0 auto;
-    padding: 15px;
-    border-radius: 27px;
     object-fit: cover;
+    border-radius: 10px;
 }
 
-.bienvenida h2.h2 {
-    text-align: center;
-    padding: 20px;
-    margin-top: 0;
-    margin-bottom: 0;
+.bienvenida h2 {
+    color: #245c35;
 }
 
-.bienvenida p.p {
-    text-align: center;
-    padding: 0;
-    margin-top: 0;
-    margin-bottom: 15px;
-    line-height: 1.7;
-}
-
-
-/* =================================
-   PÁGINA NOSOTROS
-================================= */
+/* SECCIÓN NOSOTROS */
 
 .nosotros {
-    width: 90%;
-    max-width: 1150px;
-    margin: 35px auto;
+    width: 93%;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #dcebd3;
+    border-radius: 12px;
 }
 
-.titulo-nosotros {
-    text-align: center;
-    font-size: 32px;
+.nosotros h2 {
     color: #245c35;
-    margin-bottom: 35px;
 }
 
-.introduccion-nosotros {
-    max-width: 850px;
-    margin: 0 auto 40px;
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.8;
+/* SECCIÓN PROYECTO */
+
+.proyecto {
+    width: 93%;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #dcebd3;
+    border-radius: 12px;
 }
 
-
-/* =================================
-   BLOQUES TIPO INFOGRAFÍA
-================================= */
-
-.infografia {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-    background-color: white;
-    padding: 30px;
-    margin-bottom: 35px;
-    border-radius: 20px;
-    border-left: 7px solid #245c35;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-    transition: 0.3s;
-}
-
-.infografia:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 9px 20px rgba(0,0,0,0.18);
-}
-
-/* SEGUNDO BLOQUE INVERTIDO */
-
-.infografia.inverso {
-    flex-direction: row-reverse;
-    border-left: none;
-    border-right: 7px solid #d6bd64;
-}
-
-/* ALTERNANCIA SOLO EN NOSOTROS */
-
-.nosotros .infografia {
-    flex-direction: row-reverse;
-    border-left: none;
-    border-right: 7px solid #d6bd64;
-}
-
-.nosotros .infografia.inverso {
-    flex-direction: row;
-    border-right: none;
-    border-left: 7px solid #245c35;
-}
-
-/* TEXTO */
-
-.informacion {
-    flex: 1;
-}
-
-.numero {
-    display: inline-block;
-    background-color: #245c35;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-.informacion h3 {
+.proyecto h2 {
     color: #245c35;
-    font-size: 25px;
-    margin: 18px 0;
-}
-
-.informacion p {
-    color: #444;
-    font-size: 17px;
-    line-height: 1.8;
-    text-align: justify;
 }
 
 /* IMÁGENES */
 
 .imagen {
-    flex: 1;
+    width: 100%;
+    margin: 20px auto;
+    text-align: center;
 }
 
 .imagen img {
-    width: 100%;
-    height: 300px;
+    width: 300px;
+    height: auto;
     object-fit: cover;
-    border-radius: 15px;
-    display: block;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 10px;
 }
 
+/* INFOGRAFÍAS */
 
-/* =================================
-   MENSAJE FINAL
-================================= */
+.infografia {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px auto;
+}
+
+.infografia img {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* MENSAJE FINAL */
 
 .mensaje-final {
+    width: 93%;
+    margin: 25px auto;
+    padding: 20px;
     background-color: #dcebd3;
-    padding: 25px;
-    border-radius: 18px;
+    border-left: 6px solid #d6bd64;
+    border-radius: 10px;
     text-align: center;
-    margin-top: 40px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
 }
 
-.mensaje-final h3 {
-    color: #245c35;
-    font-size: 25px;
-}
-
-.mensaje-final p {
-    font-size: 17px;
-    line-height: 1.7;
-    color: #333;
-}
-
-
-/* =================================
-   PÁGINA PROYECTO
-================================= */
-
-.proyecto {
-    width: 90%;
-    max-width: 1150px;
-    margin: 35px auto;
-}
-
-.proyecto > h2 {
-    text-align: center;
-    font-size: 32px;
-    color: #245c35;
-    margin-bottom: 35px;
-}
-
-.infografia .informacion h3 {
-    color: #245c35;
-    font-size: 25px;
-    margin: 18px 0;
-}
-
-
-/* =================================
-   OTRAS SECCIONES
-================================= */
+/* CONTACTOS */
 
 .contacto {
-    padding: 10px;
+    width: 93%;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #dcebd3;
+    border-radius: 12px;
 }
 
-.opinion {
-    padding: 1px;
-}
-
-.ubicacion {
-    padding: 40px;
-}
-
-.contacto,
-.ubicacion {
-    text-align: center;
-}
-
-.contacto h2,
-.opinion h2,
-.ubicacion h2 {
-    text-align: center;
-}
-
-
-/* =================================
-   TÍTULOS GENERALES
-================================= */
-
-h2 {
+.contacto h2 {
     color: #245c35;
 }
 
-
-/* =================================
-   FORMULARIOS
-================================= */
-
-.form {
-    background-color: white;
-    padding: 20px;
-    max-width: 500px;
-    border-radius: 10px;
-    margin: 0 auto;
-}
+/* FORMULARIOS */
 
 form {
-    background-color: white;
-    padding: 20px;
-    max-width: 500px;
-    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
 }
 
 input,
-textarea {
-    width: 95%;
-    padding: 10px;
-    margin: 10px 0;
-    display: block;
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #999;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
 }
 
 textarea {
-    height: 100px;
+    min-height: 120px;
+    resize: vertical;
 }
 
+button {
+    padding: 12px 20px;
+    background-color: #245c35;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
 
-/* =================================
-   TABLAS
-================================= */
+button:hover {
+    background-color: #143b24;
+}
+
+/* TABLAS */
 
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: white;
+    margin: 20px auto;
 }
 
 th,
 td {
     border: 1px solid #999;
-    padding: 12px;
+    padding: 10px;
     text-align: center;
 }
 
@@ -411,173 +256,39 @@ th {
     color: white;
 }
 
+/* MAPA */
 
-/* =================================
-   BOTONES
-================================= */
-
-button {
-    background-color: #245c35;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    cursor: pointer;
-}
-
-section button {
-    height: 50px;
-    width: 18%;
-    display: block;
-    margin: 0 auto;
-    padding: 0;
+iframe {
+    width: 100%;
+    max-width: 100%;
+    height: 400px;
+    border: 0;
     border-radius: 10px;
 }
 
-
-/* =================================
-   MAPAS
-================================= */
-
-iframe {
-    width: 80%;
-    height: 485px;
-    border: none;
-    border-radius: 35px;
-    display: block;
-    margin: 0 auto;
-}
-
-
-/* =================================
-   PIE DE PÁGINA
-================================= */
+/* PIE DE PÁGINA */
 
 footer {
-    background-color: #654321;
-    color: #d6bd64;
+    background-color: #143b24;
+    color: white;
     text-align: center;
-    padding: 30px;
-    box-shadow: 0 -5px 15px rgba(0,0,0,0.4);
+    padding: 20px;
+    margin-top: auto;
 }
 
+footer a {
+    color: #d6bd64;
+}
 
-/* =================================
-   DISEÑO RESPONSIVE
-================================= */
+/* TÍTULOS */
+
+h2 {
+    color: #245c35;
+}
+
+/* AJUSTES PARA CELULARES */
 
 @media (max-width: 700px) {
-
-    /* HEADER */
-
-    header {
-        padding: 15px 10px;
-    }
-
-    .marco-derecho,
-    .marco-izquierdo {
-        position: static;
-        width: 60px;
-        height: 60px;
-        display: inline-block;
-        margin: 5px 12px;
-    }
-
-    .title {
-        font-size: 22px;
-        margin: 10px auto 20px;
-        padding: 12px 18px;
-    }
-
-    /* INICIO */
-
-    .bienvenida {
-        width: 95%;
-        padding: 12px;
-    }
-
-    .bienvenida img {
-        width: 100%;
-        height: auto;
-        max-height: 300px;
-    }
-
-    .bienvenida p.p br {
-        display: none;
-    }
-
-    /* NOSOTROS Y PROYECTO */
-
-    .nosotros,
-    .proyecto {
-        width: 95%;
-        margin: 25px auto;
-    }
-
-    .titulo-nosotros,
-    .proyecto > h2 {
-        font-size: 26px;
-    }
-
-    .infografia,
-    .infografia.inverso {
-        flex-direction: column;
-        padding: 20px;
-        gap: 15px;
-        border-left: 6px solid #245c35;
-        border-right: none;
-    }
-
-    .nosotros .infografia,
-    .nosotros .infografia.inverso {
-        flex-direction: column;
-    }
-
-    .informacion {
-        width: 100%;
-    }
-
-    .informacion h3 {
-        font-size: 21px;
-    }
-
-    .informacion p {
-        font-size: 15px;
-    }
-
-    .imagen {
-        width: 100%;
-    }
-
-    .imagen img {
-        width: 100%;
-        height: auto;
-        max-height: 300px;
-        object-fit: cover;
-    }
-
-    .mensaje-final {
-        padding: 20px;
-    }
-
-    /* CONTACTOS */
-
-    iframe {
-        width: 95%;
-        height: 350px;
-    }
-
-    footer {
-        padding: 20px;
-        font-size: 14px;
-    }
-}
-
-
-/* =================================
-   MENÚ EN CELULARES VERTICALES
-================================= */
-
-@media (max-width: 700px) and (orientation: portrait) {
 
     header {
         padding: 15px 8px;
@@ -609,6 +320,55 @@ footer {
         font-size: 22px;
     }
 
+    .bienvenida,
+    .nosotros,
+    .proyecto,
+    .contacto,
+    .mensaje-final {
+        width: 95%;
+        padding: 12px;
+    }
+
+    .bienvenida img {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: contain;
+    }
+
+    .imagen img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .infografia {
+        flex-direction: column;
+    }
+
+    .infografia img {
+        width: 100%;
+        height: auto;
+    }
+
+    iframe {
+        height: 350px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 6px;
+    }
+}
+
+/* MENÚ EN CELULARES VERTICALES */
+
+@media (max-width: 700px) and (orientation: portrait) {
+
     .menu-movil {
         display: block;
         width: 150px;
@@ -635,10 +395,7 @@ footer {
     }
 }
 
-
-/* =================================
-   CELULARES EN HORIZONTAL
-================================= */
+/* MENÚ EN CELULARES HORIZONTALES */
 
 @media (max-width: 700px) and (orientation: landscape) {
 
@@ -651,5 +408,33 @@ footer {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
+    }
+}
+
+/* OPTIMIZACIÓN DE IMÁGENES PARA CELULARES */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* IMÁGENES DE NOSOTROS Y PROYECTO */
+
+.imagen img {
+    width: 100%;
+    object-fit: cover;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+
+    .imagen img {
+        height: 220px;
+    }
+
+    .bienvenida img {
+        height: auto;
+        max-height: 300px;
     }
 }
