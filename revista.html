@@ -11,38 +11,49 @@
 
     <!-- ENCABEZADO -->
     <header class="encabezado">
-        <img src="Logo.png" alt="Logo del proyecto" class="logo">
 
-        <div class="titulo-encabezado">
-            <h1>Semillas de Esperanza</h1>
-        </div>
+        <img src="Logo.png"
+             alt="Logo de Semillas de Esperanza"
+             class="marco-izquierdo">
 
-        <img src="SANJOSE.png" alt="Logo de la institución" class="logo">
+        <h1 class="title">Semillas de Esperanza</h1>
 
-        <!-- Botón del menú para celulares -->
-        <button class="menu-movil" aria-label="Abrir menú"
-            aria-expanded="false">
+        <img src="SANJOSE.png"
+             alt="Logo de la institución"
+             class="marco-derecho">
+
+        <!-- BOTÓN DEL MENÚ MÓVIL -->
+        <button class="menu-movil"
+                aria-label="Abrir menú"
+                aria-expanded="false">
             ☰
         </button>
 
-        <!-- Menú de navegación -->
+        <!-- MENÚ DE NAVEGACIÓN -->
         <nav class="menu-desplegable">
-            <button class="cerrar-menu" aria-label="Cerrar menú">✕</button>
+
+            <button class="cerrar-menu"
+                    aria-label="Cerrar menú">
+                ✕
+            </button>
 
             <a href="index.html">Inicio</a>
             <a href="nosotros.html">Nosotros</a>
             <a href="proyecto.html">Proyecto</a>
             <a href="revista.html" aria-current="page">Revista</a>
             <a href="contacto.html">Contactos</a>
+
         </nav>
 
+        <!-- FONDO OSCURO DEL MENÚ -->
         <div class="fondo-menu"></div>
+
     </header>
+
 
     <!-- CONTENIDO DE LA REVISTA -->
     <main class="contenido-revista">
 
-        <!-- Este título permanece arriba -->
         <h2 class="titulo-revista">Nuestra revista</h2>
 
         <p class="descripcion-revista">
@@ -54,49 +65,59 @@
         <section class="visor-revista" aria-label="Revista digital">
 
             <button class="flecha-revista anterior"
-                id="anterior"
-                aria-label="Página anterior">
+                    id="anterior"
+                    aria-label="Página anterior">
                 &#10094;
             </button>
 
             <div class="marco-revista">
+
                 <img
                     id="imagen-revista"
-                    src="revista/pagina1.jpg"
+                    src="revista/pagina1.png"
                     alt="Página 1 de la revista"
                 >
+
             </div>
 
             <button class="flecha-revista siguiente"
-                id="siguiente"
-                aria-label="Página siguiente">
+                    id="siguiente"
+                    aria-label="Página siguiente">
                 &#10095;
             </button>
 
         </section>
 
-        <!-- NÚMERO DE PÁGINA -->
+        <!-- CONTADOR DE PÁGINAS -->
         <p class="contador-revista" id="contador-revista">
-            Página 1 de 5
+            Página 1 de 8
         </p>
 
-        <!-- PUNTOS INDICADORES -->
+        <!-- INDICADORES -->
         <nav class="puntos-revista"
-            id="puntos-revista"
-            aria-label="Seleccionar página de la revista">
+             id="puntos-revista"
+             aria-label="Seleccionar página de la revista">
         </nav>
 
     </main>
 
+
     <!-- PIE DE PÁGINA -->
     <footer>
-        <p>© 2026 Semillas de Esperanza. Todos los derechos reservados.</p>
+        <p>
+            © 2026 Semillas de Esperanza.
+            Todos los derechos reservados.
+        </p>
     </footer>
 
-    <!-- FUNCIONAMIENTO DE LA REVISTA -->
+
+    <!-- JAVASCRIPT -->
     <script>
-        // Lista de imágenes de la revista.
-        // Para agregar páginas, añade sus nombres aquí.
+
+        // =================================
+        // VISOR DE LA REVISTA
+        // =================================
+
         const paginasRevista = [
             "revista/pagina1.png",
             "revista/pagina2.png",
@@ -113,97 +134,170 @@
         const imagen = document.getElementById("imagen-revista");
         const contador = document.getElementById("contador-revista");
         const puntos = document.getElementById("puntos-revista");
+
         const botonAnterior = document.getElementById("anterior");
         const botonSiguiente = document.getElementById("siguiente");
 
-        // Crear un punto por cada página.
+
+        // CREAR INDICADORES
         paginasRevista.forEach((pagina, indice) => {
+
             const punto = document.createElement("button");
 
             punto.classList.add("punto-revista");
-            punto.setAttribute("aria-label", "Ir a la página " + (indice + 1));
+
+            punto.setAttribute(
+                "aria-label",
+                "Ir a la página " + (indice + 1)
+            );
 
             punto.addEventListener("click", () => {
                 mostrarPagina(indice);
             });
 
             puntos.appendChild(punto);
+
         });
 
-        const todosLosPuntos = puntos.querySelectorAll(".punto-revista");
+        const todosLosPuntos =
+            puntos.querySelectorAll(".punto-revista");
 
-        // Mostrar la página seleccionada.
+
+        // MOSTRAR PÁGINA
         function mostrarPagina(indice) {
+
             paginaActual = indice;
 
             imagen.src = paginasRevista[paginaActual];
-            imagen.alt = "Página " + (paginaActual + 1) + " de la revista";
+
+            imagen.alt =
+                "Página " + (paginaActual + 1) + " de la revista";
 
             contador.textContent =
                 "Página " + (paginaActual + 1) +
                 " de " + paginasRevista.length;
 
             todosLosPuntos.forEach((punto, i) => {
+
                 const activo = i === paginaActual;
 
                 punto.classList.toggle("activo", activo);
-                punto.setAttribute("aria-current", activo ? "page" : "false");
+
+                if (activo) {
+                    punto.setAttribute("aria-current", "page");
+                } else {
+                    punto.removeAttribute("aria-current");
+                }
+
             });
 
             botonAnterior.disabled = paginaActual === 0;
+
             botonSiguiente.disabled =
                 paginaActual === paginasRevista.length - 1;
+
         }
 
-        // Página anterior.
+
+        // PÁGINA ANTERIOR
         botonAnterior.addEventListener("click", () => {
+
             if (paginaActual > 0) {
                 mostrarPagina(paginaActual - 1);
             }
+
         });
 
-        // Página siguiente.
+
+        // PÁGINA SIGUIENTE
         botonSiguiente.addEventListener("click", () => {
+
             if (paginaActual < paginasRevista.length - 1) {
                 mostrarPagina(paginaActual + 1);
             }
+
         });
 
-        // Mostrar la primera página al cargar.
+
+        // INICIAR REVISTA
         mostrarPagina(0);
 
-        // Menú móvil.
+
+        // =================================
+        // MENÚ MÓVIL
+        // =================================
+
         const botonMenu = document.querySelector(".menu-movil");
+
         const menu = document.querySelector(".menu-desplegable");
+
         const fondo = document.querySelector(".fondo-menu");
+
         const botonCerrar = document.querySelector(".cerrar-menu");
 
+
+        // ABRIR O CERRAR MENÚ
         function abrirCerrarMenu(estado) {
+
             menu.classList.toggle("mostrar", estado);
+
             fondo.classList.toggle("mostrar", estado);
-            botonMenu.setAttribute("aria-expanded", estado);
+
+            botonMenu.setAttribute(
+                "aria-expanded",
+                estado ? "true" : "false"
+            );
+
         }
 
+
+        // ABRIR MENÚ
         botonMenu.addEventListener("click", () => {
-            const abierto =
-                botonMenu.getAttribute("aria-expanded") === "true";
 
-            abrirCerrarMenu(!abierto);
+            abrirCerrarMenu(true);
+
         });
 
+
+        // CERRAR CON BOTÓN X
         botonCerrar.addEventListener("click", () => {
+
             abrirCerrarMenu(false);
+
         });
 
+
+        // CERRAR AL TOCAR EL FONDO
         fondo.addEventListener("click", () => {
+
             abrirCerrarMenu(false);
+
         });
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
+
+        // CERRAR AL SELECCIONAR UNA OPCIÓN
+        menu.querySelectorAll("a").forEach(enlace => {
+
+            enlace.addEventListener("click", () => {
+
                 abrirCerrarMenu(false);
-            }
+
+            });
+
         });
+
+
+        // CERRAR CON ESCAPE
+        document.addEventListener("keydown", (event) => {
+
+            if (event.key === "Escape") {
+
+                abrirCerrarMenu(false);
+
+            }
+
+        });
+
     </script>
 
 </body>
