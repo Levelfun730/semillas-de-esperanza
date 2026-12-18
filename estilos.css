@@ -727,7 +727,223 @@ footer {
 }
 
 /* =================================
-   ACCESIBILIDAD
+   PÁGINA REVISTA
+================================= */
+
+.contenido-revista {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* TÍTULO SUPERIOR */
+
+.titulo-revista {
+    color: #143b24;
+    font-size: 32px;
+    text-align: center;
+    margin: 10px 0 15px;
+    padding-bottom: 12px;
+}
+
+/* DESCRIPCIÓN */
+
+.descripcion-revista {
+    color: #333;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* VISOR */
+
+.visor-revista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* MARCO */
+
+.marco-revista {
+    width: 100%;
+    max-width: 750px;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: white;
+    border: 5px solid #245c35;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* IMAGEN */
+
+.marco-revista img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* FLECHAS */
+
+.flecha-revista {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #245c35;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.flecha-revista:hover:not(:disabled) {
+    background-color: #143b24;
+    transform: scale(1.08);
+}
+
+.flecha-revista:disabled {
+    background-color: #aab5aa;
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* CONTADOR */
+
+.contador-revista {
+    color: #245c35;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 20px 0 12px;
+}
+
+/* PUNTOS */
+
+.puntos-revista {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0 30px;
+}
+
+.punto-revista {
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border: 2px solid #245c35;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.punto-revista.activo {
+    background-color: #245c35;
+    transform: scale(1.2);
+}
+
+.punto-revista:hover {
+    transform: scale(1.25);
+}
+
+/* ACCESIBILIDAD */
+
+.flecha-revista:focus-visible,
+.punto-revista:focus-visible {
+    outline: 3px solid #d6a832;
+    outline-offset: 4px;
+}
+
+/* =================================
+   REVISTA EN CELULARES
+================================= */
+
+@media (max-width: 700px) {
+
+    .contenido-revista {
+        width: 95%;
+        margin: 20px auto;
+        padding: 10px 5px;
+    }
+
+    .titulo-revista {
+        font-size: 27px;
+        margin-top: 5px;
+    }
+
+    .descripcion-revista {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .visor-revista {
+        gap: 8px;
+    }
+
+    .marco-revista {
+        height: 400px;
+        border-width: 3px;
+        border-radius: 8px;
+    }
+
+    .flecha-revista {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .contador-revista {
+        font-size: 14px;
+    }
+
+    .puntos-revista {
+        gap: 10px;
+    }
+
+    .punto-revista {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 400px) {
+
+    .marco-revista {
+        height: 320px;
+    }
+
+    .visor-revista {
+        gap: 5px;
+    }
+
+    .flecha-revista {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .titulo-revista {
+        font-size: 24px;
+    }
+}
+
+/* =================================
+   ACCESIBILIDAD Y MOVIMIENTO
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {

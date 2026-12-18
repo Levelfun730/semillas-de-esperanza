@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista | Semillas de Esperanza</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <img src="Logo.png" alt="Logo del proyecto" class="logo">
+
+        <div class="titulo-encabezado">
+            <h1>Semillas de Esperanza</h1>
+        </div>
+
+        <img src="SANJOSE.png" alt="Logo de la institución" class="logo">
+
+        <!-- Botón del menú para celulares -->
+        <button class="menu-movil" aria-label="Abrir menú"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <!-- Menú de navegación -->
+        <nav class="menu-desplegable">
+            <button class="cerrar-menu" aria-label="Cerrar menú">✕</button>
+
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="proyecto.html">Proyecto</a>
+            <a href="revista.html" aria-current="page">Revista</a>
+            <a href="contacto.html">Contactos</a>
+        </nav>
+
+        <div class="fondo-menu"></div>
+    </header>
+
+    <!-- CONTENIDO DE LA REVISTA -->
+    <main class="contenido-revista">
+
+        <!-- Este título permanece arriba -->
+        <h2 class="titulo-revista">Nuestra revista</h2>
+
+        <p class="descripcion-revista">
+            Explora nuestra revista y conoce más sobre el proyecto
+            Semillas de Esperanza.
+        </p>
+
+        <!-- VISOR DE IMÁGENES -->
+        <section class="visor-revista" aria-label="Revista digital">
+
+            <button class="flecha-revista anterior"
+                id="anterior"
+                aria-label="Página anterior">
+                &#10094;
+            </button>
+
+            <div class="marco-revista">
+                <img
+                    id="imagen-revista"
+                    src="revista/pagina1.jpg"
+                    alt="Página 1 de la revista"
+                >
+            </div>
+
+            <button class="flecha-revista siguiente"
+                id="siguiente"
+                aria-label="Página siguiente">
+                &#10095;
+            </button>
+
+        </section>
+
+        <!-- NÚMERO DE PÁGINA -->
+        <p class="contador-revista" id="contador-revista">
+            Página 1 de 5
+        </p>
+
+        <!-- PUNTOS INDICADORES -->
+        <nav class="puntos-revista"
+            id="puntos-revista"
+            aria-label="Seleccionar página de la revista">
+        </nav>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026 Semillas de Esperanza. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- FUNCIONAMIENTO DE LA REVISTA -->
+    <script>
+        // Lista de imágenes de la revista.
+        // Para agregar páginas, añade sus nombres aquí.
+        const paginasRevista = [
+            "revista/pagina1.png",
+            "revista/pagina2.png",
+            "revista/pagina3.png",
+            "revista/pagina4.png",
+            "revista/pagina5.png",
+            "revista/pagina6.png",
+            "revista/pagina7.png",
+            "revista/pagina8.png"
+        ];
+
+        let paginaActual = 0;
+
+        const imagen = document.getElementById("imagen-revista");
+        const contador = document.getElementById("contador-revista");
+        const puntos = document.getElementById("puntos-revista");
+        const botonAnterior = document.getElementById("anterior");
+        const botonSiguiente = document.getElementById("siguiente");
+
+        // Crear un punto por cada página.
+        paginasRevista.forEach((pagina, indice) => {
+            const punto = document.createElement("button");
+
+            punto.classList.add("punto-revista");
+            punto.setAttribute("aria-label", "Ir a la página " + (indice + 1));
+
+            punto.addEventListener("click", () => {
+                mostrarPagina(indice);
+            });
+
+            puntos.appendChild(punto);
+        });
+
+        const todosLosPuntos = puntos.querySelectorAll(".punto-revista");
+
+        // Mostrar la página seleccionada.
+        function mostrarPagina(indice) {
+            paginaActual = indice;
+
+            imagen.src = paginasRevista[paginaActual];
+            imagen.alt = "Página " + (paginaActual + 1) + " de la revista";
+
+            contador.textContent =
+                "Página " + (paginaActual + 1) +
+                " de " + paginasRevista.length;
+
+            todosLosPuntos.forEach((punto, i) => {
+                const activo = i === paginaActual;
+
+                punto.classList.toggle("activo", activo);
+                punto.setAttribute("aria-current", activo ? "page" : "false");
+            });
+
+            botonAnterior.disabled = paginaActual === 0;
+            botonSiguiente.disabled =
+                paginaActual === paginasRevista.length - 1;
+        }
+
+        // Página anterior.
+        botonAnterior.addEventListener("click", () => {
+            if (paginaActual > 0) {
+                mostrarPagina(paginaActual - 1);
+            }
+        });
+
+        // Página siguiente.
+        botonSiguiente.addEventListener("click", () => {
+            if (paginaActual < paginasRevista.length - 1) {
+                mostrarPagina(paginaActual + 1);
+            }
+        });
+
+        // Mostrar la primera página al cargar.
+        mostrarPagina(0);
+
+        // Menú móvil.
+        const botonMenu = document.querySelector(".menu-movil");
+        const menu = document.querySelector(".menu-desplegable");
+        const fondo = document.querySelector(".fondo-menu");
+        const botonCerrar = document.querySelector(".cerrar-menu");
+
+        function abrirCerrarMenu(estado) {
+            menu.classList.toggle("mostrar", estado);
+            fondo.classList.toggle("mostrar", estado);
+            botonMenu.setAttribute("aria-expanded", estado);
+        }
+
+        botonMenu.addEventListener("click", () => {
+            const abierto =
+                botonMenu.getAttribute("aria-expanded") === "true";
+
+            abrirCerrarMenu(!abierto);
+        });
+
+        botonCerrar.addEventListener("click", () => {
+            abrirCerrarMenu(false);
+        });
+
+        fondo.addEventListener("click", () => {
+            abrirCerrarMenu(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                abrirCerrarMenu(false);
+            }
+        });
+    </script>
+
+</body>
+</html>
