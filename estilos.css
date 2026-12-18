@@ -543,39 +543,34 @@ footer {
 
 /* =================================
    ENCABEZADO EN CELULAR VERTICAL
-   LOGOS A LOS LADOS DEL TÍTULO
+   LOGOS ENCIMA DEL TÍTULO
 ================================= */
 
 @media (max-width: 700px) and (orientation: portrait) {
 
     header {
         position: relative;
-        padding: 15px 75px 20px;
-        min-height: 125px;
+        padding: 15px 10px 20px;
+        min-height: 150px;
     }
 
     .marco-izquierdo,
     .marco-derecho {
-        position: absolute;
-        top: 15px;
+        position: static;
+        display: inline-block;
         width: 50px;
         height: 50px;
-        margin: 0;
-    }
-
-    .marco-izquierdo {
-        left: 10px;
-    }
-
-    .marco-derecho {
-        right: 10px;
+        margin: 0 8px 8px;
+        vertical-align: middle;
     }
 
     .title {
+        display: block;
         font-size: 18px;
-        max-width: 100%;
-        margin: 10px auto 15px;
-        padding: 10px 5px;
+        width: fit-content;
+        max-width: 95%;
+        margin: 5px auto 15px;
+        padding: 10px 12px;
     }
 }
 
@@ -586,16 +581,16 @@ footer {
 @media (max-width: 700px) and (orientation: portrait) {
 
     .menu-movil {
-        display: block;
+        display: block !important;
         position: fixed !important;
-        top: 15px;
-        left: 12px;
-        z-index: 1002;
+        top: 15px !important;
+        left: 12px !important;
+        z-index: 10001 !important;
 
-        width: 48px;
-        height: 48px;
-        margin: 0;
-        padding: 0;
+        width: 48px !important;
+        height: 48px !important;
+        margin: 0 !important;
+        padding: 0 !important;
 
         background-color: #143b24;
         color: white;
@@ -607,7 +602,7 @@ footer {
     }
 
     .menu-movil[aria-expanded="true"] {
-        display: none;
+        display: none !important;
     }
 
     .menu-desplegable {
@@ -633,7 +628,7 @@ footer {
         background-color: #1b4332;
         border-right: 1px solid #40916c;
 
-        z-index: 1001;
+        z-index: 10000;
         overflow-y: auto;
 
         transform: translateX(-105%);
@@ -688,7 +683,7 @@ footer {
         position: fixed;
         inset: 0;
         background: rgba(20, 59, 36, 0.65);
-        z-index: 1000;
+        z-index: 9999;
     }
 }
 
@@ -737,7 +732,7 @@ footer {
     }
 
     .menu-desplegable {
-        display: flex;
+        display: flex !important;
         flex-direction: row;
         justify-content: center;
         align-items: center;
@@ -756,12 +751,12 @@ footer {
         border: none;
 
         overflow: visible;
-        transform: none;
+        transform: none !important;
         transition: none;
     }
 
     .menu-desplegable.mostrar {
-        transform: none;
+        transform: none !important;
     }
 
     .menu-desplegable a {
@@ -987,7 +982,7 @@ footer {
 
 /* CELULARES PEQUEÑOS */
 
-@media (max-width: 400px) {
+@media (max-width: 400px) and (orientation: portrait) {
 
     .marco-revista {
         height: 320px;
@@ -1010,37 +1005,45 @@ footer {
 
 /* =================================
    REVISTA EN CELULAR HORIZONTAL
+   MARCO MÁS COMPACTO
 ================================= */
 
 @media (orientation: landscape) and (max-width: 900px) {
 
     .contenido-revista {
-        width: 95%;
-        margin: 12px auto;
-        padding: 8px;
+        width: 96%;
+        max-width: 900px;
+        margin: 8px auto;
+        padding: 5px;
     }
 
     .titulo-revista {
-        font-size: 23px;
-        margin: 5px 0 10px;
+        font-size: 21px;
+        margin: 3px 0 6px;
+        padding-bottom: 5px;
     }
 
     .descripcion-revista {
-        font-size: 13px;
-        margin-bottom: 12px;
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 8px;
     }
 
     .visor-revista {
-        gap: 10px;
+        width: 100%;
+        gap: 8px;
         align-items: center;
+        justify-content: center;
     }
 
     .marco-revista {
-        width: 100%;
-        max-width: 650px;
-        height: 48vh;
-        min-height: 180px;
-        max-height: 300px;
+        width: auto;
+        max-width: min(75vw, 620px);
+        height: 52vh;
+        max-height: 250px;
+        min-height: 130px;
+        aspect-ratio: 4 / 3;
+        flex: 0 1 auto;
         border-width: 3px;
         border-radius: 8px;
     }
@@ -1052,19 +1055,25 @@ footer {
     }
 
     .flecha-revista {
-        width: 36px;
-        height: 36px;
-        font-size: 17px;
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        font-size: 16px;
     }
 
     .contador-revista {
-        margin: 10px 0;
-        font-size: 13px;
+        margin: 6px 0;
+        font-size: 12px;
     }
 
     .puntos-revista {
-        margin: 10px 0 15px;
-        gap: 8px;
+        margin: 6px 0 10px;
+        gap: 7px;
+    }
+
+    .punto-revista {
+        width: 10px;
+        height: 10px;
     }
 }
 
