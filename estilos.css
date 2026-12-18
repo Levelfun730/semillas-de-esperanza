@@ -91,8 +91,6 @@ header {
     display: none;
 }
 
-/* COMPUTADORAS Y LAPTOPS */
-
 .menu-desplegable {
     display: flex;
     justify-content: center;
@@ -601,6 +599,8 @@ footer {
         line-height: 1;
     }
 
+    /* DESAPARECE CUANDO EL MENÚ ESTÁ ABIERTO */
+
     .menu-movil[aria-expanded="true"] {
         display: none !important;
     }
@@ -1005,7 +1005,6 @@ footer {
 
 /* =================================
    REVISTA EN CELULAR HORIZONTAL
-   MARCO MÁS COMPACTO
 ================================= */
 
 @media (orientation: landscape) and (max-width: 900px) {
@@ -1038,7 +1037,7 @@ footer {
 
     .marco-revista {
         width: auto;
-        max-width: min(75vw, 620px);
+        max-width: min(70vw, 500px);
         height: 52vh;
         max-height: 250px;
         min-height: 130px;
