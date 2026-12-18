@@ -42,8 +42,8 @@ header {
 .marco-derecho {
     position: absolute;
     top: 35px;
-    width: 150px;
-    height: 150px;
+    width: 120px;
+    height: 120px;
     object-fit: contain;
     border: 3px solid #d6bd64;
     border-radius: 12px;
@@ -599,8 +599,6 @@ footer {
         line-height: 1;
     }
 
-    /* DESAPARECE CUANDO EL MENÚ ESTÁ ABIERTO */
-
     .menu-movil[aria-expanded="true"] {
         display: none !important;
     }
@@ -704,18 +702,18 @@ footer {
     .marco-izquierdo,
     .marco-derecho {
         position: absolute;
-        top: 15px;
-        width: 75px;
-        height: 75px;
+        top: 35px;
+        width: 100px;
+        height: 100px;
         margin: 0;
     }
 
     .marco-izquierdo {
-        left: 15px;
+        left: 35px;
     }
 
     .marco-derecho {
-        right: 15px;
+        right: 35px;
     }
 
     .title {
@@ -1005,6 +1003,7 @@ footer {
 
 /* =================================
    REVISTA EN CELULAR HORIZONTAL
+   SE CONSERVA EL MARCO DE LAPTOP
 ================================= */
 
 @media (orientation: landscape) and (max-width: 900px) {
@@ -1019,13 +1018,13 @@ footer {
     .titulo-revista {
         font-size: 21px;
         margin: 3px 0 6px;
-        padding-bottom: 5px;
+        padding-bottom: 1px;
     }
 
     .descripcion-revista {
         font-size: 12px;
         line-height: 1.4;
-        margin-bottom: 8px;
+        margin-bottom: 15px;
     }
 
     .visor-revista {
@@ -1035,23 +1034,9 @@ footer {
         justify-content: center;
     }
 
-    .marco-revista {
-        width: auto;
-        max-width: min(70vw, 500px);
-        height: 52vh;
-        max-height: 250px;
-        min-height: 130px;
-        aspect-ratio: 4 / 3;
-        flex: 0 1 auto;
-        border-width: 3px;
-        border-radius: 8px;
-    }
-
-    .marco-revista img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
+    /* No se redefine .marco-revista aquí.
+       Usa max-width: 750px y height: 520px
+       de la configuración general de laptop. */
 
     .flecha-revista {
         width: 34px;
