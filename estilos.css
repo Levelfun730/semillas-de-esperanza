@@ -541,7 +541,6 @@ footer {
 
 /* =================================
    ENCABEZADO EN CELULAR VERTICAL
-   LOGOS ENCIMA DEL TÍTULO
 ================================= */
 
 @media (max-width: 700px) and (orientation: portrait) {
@@ -687,7 +686,6 @@ footer {
 
 /* =================================
    CELULAR EN POSICIÓN HORIZONTAL
-   MENÚ HORIZONTAL ORIGINAL
 ================================= */
 
 @media (orientation: landscape) and (max-width: 900px) {
@@ -1003,7 +1001,6 @@ footer {
 
 /* =================================
    REVISTA EN CELULAR HORIZONTAL
-   SE CONSERVA EL MARCO DE LAPTOP
 ================================= */
 
 @media (orientation: landscape) and (max-width: 900px) {
@@ -1033,10 +1030,6 @@ footer {
         align-items: center;
         justify-content: center;
     }
-
-    /* No se redefine .marco-revista aquí.
-       Usa max-width: 750px y height: 520px
-       de la configuración general de laptop. */
 
     .flecha-revista {
         width: 34px;
@@ -1073,5 +1066,24 @@ footer {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+    }
+}
+
+/* =================================
+   AJUSTE FINAL: BOTÓN DEL MENÚ FIJO
+   SOLO EN CELULARES VERTICALES
+================================= */
+
+@media screen and (max-width: 700px) and (orientation: portrait) {
+    .menu-movil {
+        position: fixed !important;
+        top: calc(env(safe-area-inset-top, 0px) + 15px) !important;
+        left: 12px !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        transform: none !important;
+        z-index: 2147483647 !important;
+        display: block !important;
     }
 }
