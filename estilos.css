@@ -804,7 +804,7 @@ footer {
     font-size: 32px;
     text-align: center;
     margin: 10px 0 15px;
-    padding-bottom: 12px;
+    padding-bottom: 5px;
 }
 
 .descripcion-revista {
@@ -825,12 +825,12 @@ footer {
     margin: 0 auto;
 }
 
-/* MARCO */
+/* MARCO - PC */
 
 .marco-revista {
     width: 100%;
-    max-width: 750px;
-    height: 520px;
+    max-width: 302px;
+    height: 400px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -853,6 +853,9 @@ footer {
 /* FLECHAS */
 
 .flecha-revista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 48px;
     height: 48px;
     flex-shrink: 0;
@@ -981,7 +984,9 @@ footer {
 @media (max-width: 400px) and (orientation: portrait) {
 
     .marco-revista {
-        height: 320px;
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
     }
 
     .visor-revista {
@@ -989,9 +994,14 @@ footer {
     }
 
     .flecha-revista {
-        width: 32px;
-        height: 32px;
-        font-size: 16px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
     }
 
     .titulo-revista {
@@ -1032,10 +1042,21 @@ footer {
     }
 
     .flecha-revista {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        font-size: 16px;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    }
+
+    .marco-revista {
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
     }
 
     .contador-revista {
@@ -1078,22 +1099,16 @@ footer {
 
     .menu-movil {
         display: block !important;
-
         position: fixed !important;
-
         top: calc(env(safe-area-inset-top, 0px) + 15px) !important;
         left: 12px !important;
         right: auto !important;
         bottom: auto !important;
-
         width: 48px !important;
         height: 48px !important;
-
         margin: 0 !important;
         padding: 0 !important;
-
         transform: none !important;
-
         z-index: 2147483647 !important;
     }
 
